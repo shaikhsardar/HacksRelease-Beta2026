@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MITRE ATT&amp;CK enterprise is a “knowledge base of adversarial techniques”. In a Security Operations Center">
+  <meta name="author" content="HacksRelease">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why MITRE ATT&amp;CK Matters?">
+  <meta property="og:description" content="MITRE ATT&amp;CK enterprise is a “knowledge base of adversarial techniques”. In a Security Operations Center">
+  <meta property="og:url" content="https://hacksrelease.com/why-mitre-attck-matters/">
+  
+  <link rel="canonical" href="https://hacksrelease.com/why-mitre-attck-matters/">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script defer src="../article.js"></script>
+  <title>Why MITRE ATT&amp;CK Matters? — HacksRelease</title>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article">Skip to article</a>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <header class="site-header article-header"><div class="shell nav-wrap">
+    <a class="brand" href="../" aria-label="HacksRelease home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>HACKS<span>RELEASE</span></span></a>
+    <nav class="nav" id="primaryNav" aria-label="Primary navigation"><a href="../#latest">Latest</a><a href="../?category=cyber-security#latest">Cyber Security</a><a href="../?category=hacking-news#latest">Hacking News</a><a href="../#newsletter">Briefing</a></nav>
+    <div class="nav-actions"><button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8a8.5 8.5 0 1 0 11.3 11.3Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span></button></div>
+  </div></header>
+  <main id="article">
+    <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>Why MITRE ATT&amp;CK Matters?</h1><p class="article-deck">MITRE ATT&amp;CK enterprise is a “knowledge base of adversarial techniques”. In a Security Operations Center</p><div class="article-byline"><strong>HacksRelease</strong><span>Mar 09, 2021</span><span id="readTime"></span></div></header>
+    
+    <article class="article-content shell"><div><img loading="lazy" decoding="async" width="300" height="157" src="https://www.mcafee.com/wp-content/uploads/2021/02/GamaredonGroup_Li-300x157.png" class="attachment-medium size-medium wp-post-image" alt=""></div>
+<p><a href="https://attack.mitre.org/techniques/enterprise/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK enterprise</a> is a “knowledge base of adversarial <a href="https://medium.com/mitre-attack/att-ck-101-17074d3bc62" target="_blank" rel="noopener noreferrer">techniques</a>”.   In a Security Operations Center (SOC) this resource is serving as a progressive framework for practitioners to make sense of the <em>behaviors</em> (techniques) leading to system intrusions on enterprise networks. This resource is centered at how SOC practitioners of all levels can craft purposeful defense strategies to assess the <em>efficacy</em> of their security investments against that knowledge base.</p>
+<p>To enable practitioners in operationalizing these strategies, the knowledge base provides the “<strong><em>why</em></strong><em>”</em> and the <em>“<strong>what</strong>”</em> with comprehensive documentation that includes the descriptions and relational mappings of the behaviors observed by the execution of malware, or even when those weapons were used by known adversaries in their targeting of different victims as reported by security vendors. It goes a step further by introducing the “<strong><em>how</em></strong>” in the form of <strong><em>adversary emulation plans</em></strong> which streamline both the design of threat-models and the necessary technical resources to test those models – i.e., emulating the <a href="https://github.com/center-for-threat-informed-defense/adversary_emulation_library" target="_blank" rel="noopener noreferrer">behavior of the adversary</a></p>
+<p>For scenarios where SOCs may not have the capacity to do this testing themselves, the MITRE Corporation conducts annual evaluations of security vendors and their products against a carefully crafted adversary emulation plan, and it publishes the <a href="https://mitre-engenuity.org/attackevaluations/" target="_blank" rel="noopener noreferrer">results</a> for public consumption.  The evaluations can help SOC teams assess both strategy concerns and tactical effectiveness for their defensive needs as they explore market solutions.</p>
+<p>This approach is transformative for cyber security, it provides an effective way to evolve from constraints of being solely dependent on <em>IOC-centric</em> or <em>signature-driven</em> defense models to now having a behavior-driven capability for SOCs to tailor their strategic objectives into realistic security outcomes measured through <em>defensive efficacy </em>goals. With a behavior-driven paradigm, the emphasis is on the value of <strong><em>visibility</em></strong> surrounding the events of a detection or prevention action taken by a security sensor – this effectively places context as the essential resource a defender must have available to pursue actionable outcomes.</p>
+<h3><strong>Cool! So what is this “efficacy” thing all about?</strong></h3>
+<p>I believe that to achieve meaningful security outcomes our products (defenses) must demonstrate how effective they are (efficacy) at enabling or preserving the security mission we are pursuing in our organizations. For example, to view efficacy in a SOC, let’s see it as a foundation of 5 dimensions:</p>
+<table>
+<tbody>
+<tr>
+<td width="121"><strong><em>Detection</em></strong></td>
+<td width="586">Gives SOC Analysts higher event actionability and alert handling efficiencies with a focus on most prevalent adversarial behaviors – i.e., <em>let’s tackle the alert-fatigue constraint!</em></td>
+</tr>
+<tr>
+<td width="121"><strong><em>Prevention</em></strong></td>
+<td width="586">Gives SOC Leaders/Sponsors confidence to show risk reduction with minimized impact/severity from incidents with credible concerns – e.g., <em>ransomware or destructive threats</em>.</td>
+</tr>
+<tr>
+<td width="121"><strong><em>Response</em></strong></td>
+<td width="586">Gives SOC Responders a capacity to shorten the time between detection and activating the relevant response actions – i.e., knowing when and how to start <em>containing, mitigating or eradicating.</em></td>
+</tr>
+<tr>
+<td width="121"><strong><em>Investigative</em></strong></td>
+<td width="586">Gives SOC Managers a capability to improve quality and speed of investigations by correlating low signal clues for TIER 1 staff and streamlining escalation processes to limited but advanced resources.</td>
+</tr>
+<tr>
+<td width="121"><strong><em>Hunting</em></strong></td>
+<td width="586">Enables SOC Hunters a capacity to rewind-the-clock as much as possible and expand the discovery across environments for high value indicators stemming from anomalous security events.</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<h3><strong>So how does “efficacy” relate to my SOC?</strong></h3>
+<p>Efficacy at the Security and Technical Leadership levels confirms how the portfolio investments are expected to yield the defensive posture of our security strategy, for example, compare your investments today to any of the following:</p>
+<table class=" aligncenter">
+<tbody>
+<tr>
+<td width="263">
+<h3><strong>Strategy (Investment)</strong></h3>
+</td>
+<td width="114">
+<h3><strong>Portfolio Focus</strong></h3>
+</td>
+<td width="330">
+<h3><strong>Efficacy Goals</strong></h3>
+</td>
+</tr>
+<tr>
+<td><img loading="lazy" decoding="async" class="alignnone size-medium wp-image-118573" src="https://www.mcafee.com/wp-content/uploads/2021/03/1-300x295.png" alt="" width="300" height="295"></td>
+<td width="114"> </p>
+<h3><strong>Balanced Security</strong></h3>
+</td>
+<td width="330"><strong>Ability to:</strong></p>
+<ul>
+<li>Focus on prevalent behaviors</li>
+<li>Confidently prevent attack chains with relevant impact/severity</li>
+<li>Provide alert actionability</li>
+<li>Increase flexibility in response plans based on alert type and impact situation</li>
+</ul>
+<p><strong>Caveats:</strong></p>
+<ul>
+<li>Needs efficacy testing program with adversary emulation plans</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><img loading="lazy" decoding="async" class="alignnone size-medium wp-image-118576" src="https://www.mcafee.com/wp-content/uploads/2021/03/2-300x291.png" alt="" width="300" height="291"></td>
+<td width="114"> </p>
+<h3><strong>Detection Focus</strong></h3>
+</td>
+<td width="330"><strong>Ability to:</strong></p>
+<ul>
+<li>Focus on prevalent behaviors</li>
+<li>Provide alert actionability</li>
+<li>Proactively discover indicators with hunting</li>
+</ul>
+<p><strong>Caveats:</strong></p>
+<ul>
+<li>Requires humans</li>
+<li>Minimal prevention maturity</li>
+<li>Requires solid incident response expertise</li>
+<li>Hard to scale to proactive phases due to prevention maturity</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><img loading="lazy" decoding="async" class="alignnone size-medium wp-image-118579" src="https://www.mcafee.com/wp-content/uploads/2021/03/3-300x292.png" alt="" width="300" height="292"></td>
+<td width="114">
+<h3><strong>Prevention Focus</strong></h3>
+</td>
+<td width="330"><strong>Ability to:</strong></p>
+<ul>
+<li>Confidently prevent attack chains with relevant impact/severity</li>
+<li>Lean incident response plans</li>
+<li>Provide alert actionability and Lean monitoring plans</li>
+</ul>
+<p><strong>Caveats:</strong></p>
+<ul>
+<li>Hard to implement across the business without disrupting user experience and productivity</li>
+<li>Typically for regulated or low tolerance network zones like PCI systems</li>
+<li>Needs high TCO for the management of prevention products</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><img loading="lazy" decoding="async" class="alignnone size-medium wp-image-118582" src="https://www.mcafee.com/wp-content/uploads/2021/03/4-300x294.png" alt="" width="300" height="294"></td>
+<td width="114">
+<h3><strong> Response Focus</strong></h3>
+</td>
+<td width="330"><strong>Ability to:</strong></p>
+<ul>
+<li>Respond effectively to different scenarios identified by products or reported to the SOC</li>
+</ul>
+<p><strong> Caveats:</strong></p>
+<ul>
+<li>Always reacting</li>
+<li>Requires humans</li>
+<li>Hard to retain work staff</li>
+<li>Unable to spot prevalent behaviors</li>
+<li>Underdeveloped detection</li>
+<li>Underdeveloped prevention</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p>MITRE ATT&amp;CK matters as it introduces the practical sense-making SOC professionals need so they can discern attack chains versus security events through visibility of the most prevalent behaviors.</p>
+<p>Consequently, it allows practitioners to overcome crucial limitations from the reliance on indicator-driven defense models that skew realistic efficacy goals, thereby maximizing the value of a security portfolio investment.</p>
+<p>The post <a rel="nofollow" href="https://www.mcafee.com/blogs/enterprise/security-operations/why-mitre-attck-matters/">Why MITRE ATT&amp;CK Matters?</a> appeared first on <a rel="nofollow" href="https://www.mcafee.com/blogs">McAfee Blogs</a>.</p>
+</article>
+    <nav class="article-pagination shell" aria-label="More articles"><a href="../how-mcafees-inclusive-maternity-benefits-helped-me-thrive-as-a-new-mom/"><span>Previous</span><strong>How McAfee’s Inclusive Maternity Benefits Helped Me Thrive as a New Mom</strong></a><a class="next" href="../seven-windows-wonders-critical-vulnerabilities-in-dns-dynamic-updates/"><span>Next</span><strong>Seven Windows Wonders – Critical Vulnerabilities in DNS Dynamic Updates</strong></a></nav>
+    <section class="article-cta"><div class="shell"><span class="kicker">Continue exploring</span><h2>More signal. Less noise.</h2><a class="button button-primary" href="../#latest">Browse all research →</a></div></section>
+  </main>
+  <footer><div class="shell footer-bottom"><span>© 2026 HacksRelease. Discover Cybersecurity.</span><span><a href="../">Home</a><a href="../sitemap.xml">Sitemap</a></span></div></footer>
+</body></html>

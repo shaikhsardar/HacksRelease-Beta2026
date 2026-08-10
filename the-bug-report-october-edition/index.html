@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your Cyber Security Comic Relief Apache server version 2.4.50 (CVE-2021-42013) Why am I here? Regardless">
+  <meta name="author" content="HacksRelease">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Bug Report – October Edition">
+  <meta property="og:description" content="Your Cyber Security Comic Relief Apache server version 2.4.50 (CVE-2021-42013) Why am I here? Regardless">
+  <meta property="og:url" content="https://hacksrelease.com/the-bug-report-october-edition/">
+  
+  <link rel="canonical" href="https://hacksrelease.com/the-bug-report-october-edition/">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script defer src="../article.js"></script>
+  <title>The Bug Report – October Edition — HacksRelease</title>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article">Skip to article</a>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <header class="site-header article-header"><div class="shell nav-wrap">
+    <a class="brand" href="../" aria-label="HacksRelease home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>HACKS<span>RELEASE</span></span></a>
+    <nav class="nav" id="primaryNav" aria-label="Primary navigation"><a href="../#latest">Latest</a><a href="../?category=cyber-security#latest">Cyber Security</a><a href="../?category=hacking-news#latest">Hacking News</a><a href="../#newsletter">Briefing</a></nav>
+    <div class="nav-actions"><button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8a8.5 8.5 0 1 0 11.3 11.3Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span></button></div>
+  </div></header>
+  <main id="article">
+    <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>The Bug Report – October Edition</h1><p class="article-deck">Your Cyber Security Comic Relief Apache server version 2.4.50 (CVE-2021-42013) Why am I here? Regardless</p><div class="article-byline"><strong>HacksRelease</strong><span>Nov 03, 2021</span><span id="readTime"></span></div></header>
+    
+    <article class="article-content shell"><div><img decoding="async" width="300" height="169" src="https://www.mcafee.com/wp-content/uploads/2021/10/bug-report-twitter-v2-300x169.png" class="attachment-medium size-medium wp-post-image" alt="" loading="lazy"></div>
+<h2>Your Cyber Security Comic Relief</h2>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130762" src="https://www.mcafee.com/wp-content/uploads/2021/10/Apache-server.png" alt="" width="502" height="502"></p>
+<p><em>Apache server version 2.4.50 (CVE-2021-42013)</em></p>
+<h2>Why am I here?</h2>
+<p>Regardless of the origins, you’ve arrived at Advanced Threat Research team’s monthly bug digest – an overview of what we believe to be the most noteworthy vulnerabilities over the last month. We don’t rely on a single scoring system like CVSS to determine what you need to know about; this is all about qualitative and experience-based analysis, relying on over 100 years of combined industry experience within our team. We look at characteristics such as wormability, ubiquity of the target, likelihood of exploitation and impact.  If you don’t agree with these picks, we encourage you to write a strongly worded letter to your local senator. In lieu of that, we present our top CVEs from the last month.</p>
+<ul>
+<li>Bug 1: <a href="https://www.mcafee.com/blogs#Apache" target="_blank" rel="noopener">Apache CVE-2021-41773/CVE-2021-42013</a></li>
+<li>Bug 2: <a href="https://www.mcafee.com/blogs#Win32K" target="_blank" rel="noopener">Win32K CVE-2021-40449</a></li>
+<li>Bug 3: <a href="https://www.mcafee.com/blogs#AppleIOS" target="_blank" rel="noopener">Apple iOS CVE-2021-30883</a></li>
+</ul>
+<h3>Apache: CVE-2021-41773 and CVE-2021-42013</h3>
+<p><strong>What is it?</strong><br />
+2 CVES / 1 Vuln – It appears Apache struggled a bit with this latest critical vulnerability, where it took two tries to fix a basic <strong>path traversal bug,</strong> which was introduced while patching last month’s <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-40438" target="_blank" rel="noopener">SSRF mod_proxy vulnerability</a>. As path traversal bugs do, this allows unauthorized users to access files outside the expected document root on the web server. But wait, there’s more! This can lead <strong>to remote code execution</strong> provided mod-cgi is enabled on the server.</p>
+<p><strong>Who cares?</strong><br />
+A quick Shodan scan told me there are at least 111,000 server admins that should care! With Apache being the <a href="https://w3techs.com/technologies/overview/web_server" target="_blank" rel="noopener">second largest market</a> share holder of implemented webservers, there is a good chance your organization is using it somewhere. It’s always important to consider both internal and external facing assets when looking at your exposure. Apache is even commonly used as an embedded webserver to other applications and should be reviewed for use in any installed 3<sup>rd</sup> party applications. Oh yeah – and if you overlook an instance you have installed somewhere, this IS currently <strong>being actively exploited in the wild – no pressure</strong>.</p>
+<p><strong>What can I do?</strong><br />
+Oh! I know, use Microsoft IIS! If you’re not ready to completely abandon your webserver implementation, I suggest updating to <strong>Apache 2.4.51</strong>. Remember to <strong>avoid version 2.4.50</strong> as it does not patch both vulnerabilities. If you have been an astute system admin and followed the <a href="https://httpd.apache.org/docs/2.4/howto/access.html" target="_blank" rel="noopener">Apache documentation</a> using the <strong>default and pretty darn secure</strong> “require all denied” directive for all files outside the document root, kudos to you! Although patching is still highly recommended, you are not immediately vulnerable.</p>
+<p><strong>The Gold Standard</strong><br />
+We recognize in some special cases patching is harder than compiling gcc from source, so McAfee Enterprise has you covered; we have been detecting path transversal attacks in our <strong>Network Security Platform (NSP)</strong> like it was going out of style since 1990 (and it was).</p>
+<h3>Win32k Driver: CVE-2021-40449</h3>
+<p><strong>What is it?</strong><br />
+Ain’t nothin’ free anymore! Except kernel module addresses on your Windows machines, thanks to Microsoft Windows <a href="https://securelist.com/mysterysnail-attacks-with-windows-zero-day/104509/" target="_blank" rel="noopener">CVE-2021-40449</a>. This vulnerability is a use-after-free in the NtGdiResetDC function of the Win32k driver and can lead to attackers being able to <strong>locally elevate their privileges</strong>.</p>
+<p><strong>Who cares?</strong><br />
+Are you currently reading this from a Microsoft Windows machine? Using Microsoft Server edition in your cloud? Local attacks are often given lower priority or downplayed. However, it is important to recognize that phishing attacks are still highly successfully as an initial point of entry, facilitating a need for privilege escalation bugs to obtain higher level access. So, unless you are a hardcore Linux and Mac-only shop, you may want to patch since this is <strong>actively being exploited</strong> by cybercriminals, according to our friends at <a href="https://www.kaspersky.com/blog/mysterysnail-cve-2021-40449/42448/" target="_blank" rel="noopener">Kaspersky</a>.</p>
+<p><strong>What can I do?</strong><br />
+That boring <strong>Microsoft patch</strong> Tuesday thing still works, or you could just use a superior operating system like FreeBSD.</p>
+<p><strong>The Gold Standard</strong><br />
+Have you checked out the latest version of <strong>McAfee Enterprise ENS</strong> lately? Detecting exploitation and cybercriminal activity is sort of its thing, assuming you have grabbed the latest signatures.</p>
+<h3>Apple iOS: CVE-2021-30883</h3>
+<p><strong>What is it?</strong><br />
+An <a href="https://saaramar.github.io/IOMFB_integer_overflow_poc/" target="_blank" rel="noopener">integer overflow</a> vulnerability in the iOS “IOMobileFrameBuffer” component can allow an application to execute arbitrary code with kernel privileges. This has additionally been confirmed to be accessible from the browser.</p>
+<p><strong>Who cares?</strong><br />
+Since Apple still <a class="c-link" href="https://www.counterpointresearch.com/us-market-smartphone-share/" target="_blank" rel="noopener noreferrer" data-stringify-link="https://www.counterpointresearch.com/us-market-smartphone-share/" data-sk="tooltip_parent">reportedly</a> holds 53% market share of all smartphone users, statistically speaking your organization should care too. It only takes one bad apple to hack your entire network, and with <a class="c-link" href="https://support.apple.com/en-us/HT212846" target="_blank" rel="noopener noreferrer" data-stringify-link="https://support.apple.com/en-us/HT212846" data-sk="tooltip_parent">reported</a> <b data-stringify-type="bold">active exploitation</b> in the wild it might happen sooner than you think.</p>
+<p><strong>What can I do?</strong><br />
+You should be sensing a common theme in this section – and, in this case, you actually can take action! Stop reading this, plug that mobile device into a power source, and install <strong>the latest version of Apple iOS</strong><strong>.</strong></p>
+<p><strong>The Gold Standard</strong><br />
+Since you stopped reading and updated already, congrats!</p>
+<p>The post <a rel="nofollow" href="https://www.mcafee.com/blogs/enterprise/mcafee-enterprise-atr/the-bug-report-october-edition/">The Bug Report – October Edition</a> appeared first on <a rel="nofollow" href="https://www.mcafee.com/blogs">McAfee Blogs</a>.</p>
+</article>
+    <nav class="article-pagination shell" aria-label="More articles"><a href="../the-ultimate-holiday-shopping-guide-secure-gadgets-for-everyone/"><span>Previous</span><strong>The Ultimate Holiday Shopping Guide: Secure Gadgets for Everyone</strong></a><a class="next" href="../squid-game-cryptocurrency-scam-cheats-investors-serves-as-a-warning/"><span>Next</span><strong>Squid Game Cryptocurrency Scam Cheats Investors, Serves as a Warning</strong></a></nav>
+    <section class="article-cta"><div class="shell"><span class="kicker">Continue exploring</span><h2>More signal. Less noise.</h2><a class="button button-primary" href="../#latest">Browse all research →</a></div></section>
+  </main>
+  <footer><div class="shell footer-bottom"><span>© 2026 HacksRelease. Discover Cybersecurity.</span><span><a href="../">Home</a><a href="../sitemap.xml">Sitemap</a></span></div></footer>
+</body></html>

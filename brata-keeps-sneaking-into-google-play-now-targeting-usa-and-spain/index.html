@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recently, the McAfee Mobile Research Team uncovered several new variants of the Android malware family">
+  <meta name="author" content="HacksRelease">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="BRATA Keeps Sneaking into Google Play, Now Targeting USA and Spain">
+  <meta property="og:description" content="Recently, the McAfee Mobile Research Team uncovered several new variants of the Android malware family">
+  <meta property="og:url" content="https://hacksrelease.com/brata-keeps-sneaking-into-google-play-now-targeting-usa-and-spain/">
+  
+  <link rel="canonical" href="https://hacksrelease.com/brata-keeps-sneaking-into-google-play-now-targeting-usa-and-spain/">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script defer src="../article.js"></script>
+  <title>BRATA Keeps Sneaking into Google Play, Now Targeting USA and Spain — HacksRelease</title>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article">Skip to article</a>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <header class="site-header article-header"><div class="shell nav-wrap">
+    <a class="brand" href="../" aria-label="HacksRelease home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>HACKS<span>RELEASE</span></span></a>
+    <nav class="nav" id="primaryNav" aria-label="Primary navigation"><a href="../#latest">Latest</a><a href="../?category=cyber-security#latest">Cyber Security</a><a href="../?category=hacking-news#latest">Hacking News</a><a href="../#newsletter">Briefing</a></nav>
+    <div class="nav-actions"><button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8a8.5 8.5 0 1 0 11.3 11.3Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span></button></div>
+  </div></header>
+  <main id="article">
+    <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>BRATA Keeps Sneaking into Google Play, Now Targeting USA and Spain</h1><p class="article-deck">Recently, the McAfee Mobile Research Team uncovered several new variants of the Android malware family</p><div class="article-byline"><strong>HacksRelease</strong><span>Apr 12, 2021</span><span id="readTime"></span></div></header>
+    
+    <article class="article-content shell"><div><img loading="lazy" decoding="async" width="300" height="228" src="https://www.mcafee.com/wp-content/uploads/2020/08/Glass-focused-on-virus-in-digital-code-illustration-659x500-1-300x228.jpg" class="attachment-medium size-medium wp-post-image" alt="How to check for viruses"></div>
+<p>Recently, the McAfee Mobile Research Team uncovered several new variants of the Android malware family BRATA being distributed in Google Play, ironically posing as app security scanners.</p>
+<p>These malicious apps urge users to update Chrome, WhatsApp, or a PDF reader, yet instead of updating the app in question, they take full control of the device by abusing accessibility services. Recent versions of BRATA were also seen serving phishing webpages targeting users of financial entities, not only in Brazil but also in Spain and the USA.</p>
+<p>In this blog post we will provide an overview of this threat, how does this malware operates and its main upgrades compared with earlier versions. If you want to learn more about the technical details of this threat and the differences between all variants you can check the BRATA whitepaper <a href="https://www.mcafee.com/enterprise/en-us/assets/reports/rp-brata.pdf" target="_blank" rel="noopener noreferrer">here</a>.</p>
+<h2>The origins of BRATA</h2>
+<p>First seen in the wild at the end of 2018 and named “Brazilian Remote Access Tool Android ” (BRATA) by Kaspersky, this “RAT” initially targeted users in Brazil and then rapidly evolved into a banking trojan. It combines full device control capabilities with the ability to display phishing webpages that steal banking credentials in addition to abilities that allow it capture screen lock credentials (PIN, Password or Pattern), capture keystrokes (keylogger functionality), and record the screen of the infected device to monitor a user’s actions without their consent.</p>
+<p>Because BRATA is distributed mainly on Google Play, it allows bad actors to lure victims into installing these malicious apps pretending that there is a security issue on the victim’s device and asking to install a malicious app to fix the problem. Given this common ruse, it is recommended to avoid clicking on links from untrusted sources that pretend to be a security software which scans and updates your system—e even if that link leads to an app in Google Play. McAfee offers protection against this threat via <a href="https://www.mcafeemobilesecurity.com/">McAfee Mobile Security</a>, which detects this malware as Android/Brata.</p>
+<h2><strong>How BRATA Android malware has evolved and targets new victims</strong></h2>
+<p>The main upgrades and changes that we have identified in the latest versions of BRATA recently found in Google Play include:</p>
+<ul>
+<li>Geographical expansion: Initially targeting Brazil, we found that recent variants started to also target users in Spain and the USA.</li>
+<li>Banking trojan functionality: In addition to being able to have full control of the infected device by abusing accessibility services, BRATA is now serving phishing URLs based on the presence of certain financial and banking apps defined by the remote command and control server.</li>
+<li>Self-defense techniques: New BRATA variants added new protection layers like string obfuscation, encryption of configuration files, use of commercial packers, and the move of its core functionality to a remote server so it can be easily updated without changing the main application. Some BRATA variants also check first if the device is worth being attacked before downloading and executing their main payload, making it more evasive to automated analysis systems.</li>
+</ul>
+<h2><strong>BRATA in Google Play</strong></h2>
+<p>During 2020, the threat actors behind BRATA have managed to publish several apps in Google Play, most of them reaching between one thousand to five thousand installs. However, also a few variants have reached 10,000 installs including the latest one, DefenseScreen, reported to Google by McAfee in October and later removed from Google Play.</p>
+<p><img loading="lazy" decoding="async" class="size-full wp-image-119923 aligncenter" src="https://www.mcafee.com/wp-content/uploads/2021/04/10.png" alt="" width="414" height="364"></p>
+<p>Figure 1. DefenseScreen app in Google Play.</p>
+<p>From all BRATA apps that were in Google Play in 2020, five of them caught our attention as they have notable improvements compared with previous ones. We refer to them by the name of the developer accounts:</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-large wp-image-119920" src="https://www.mcafee.com/wp-content/uploads/2021/04/9-1024x333.jpg" alt="" width="1024" height="333"></p>
+<p>Figure 2. Timeline of identified apps in Google Play from May to October 2020</p>
+<h2><strong>Social engineering tricks</strong></h2>
+<p>BRATA poses as a security app scanner that pretends to scan all the installed apps, while in the background it checks if any of the target apps provided by a remote server are installed in the user’s device. If that is the case, it will urge the user to install a fake update of a specific app selected depending on the device language. In the case of English-language apps, BRATA suggests the update of Chrome while also constantly showing a notification at the top of the screen asking the user to activate accessibility services:</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-large wp-image-119917" src="https://www.mcafee.com/wp-content/uploads/2021/04/8-1024x550.png" alt="" width="1024" height="550"></p>
+<p>Figure 3. Fake app scanning functionality</p>
+<p>Once the user clicks on “UPDATE NOW!”, BRATA proceeds to open the main Accessibility tab in Android settings and asks the user to manually find the malicious service and grant permissions to use accessibility services. When the user attempts to do this dangerous action, Android warns of the potential risks of granting access to accessibility services to a specific app, including that the app can observe your actions, retrieve content from Windows, and perform gestures like tap, swipe, and pinch.</p>
+<p>As soon as the user clicks on OK the persistent notification goes away, the main icon of the app is hidden and a full black screen with the word “Updating” appears, which could be used to hide automated actions that now can be performed with the abuse of accessibility services:</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-full wp-image-119914" src="https://www.mcafee.com/wp-content/uploads/2021/04/7.png" alt="" width="971" height="550"></p>
+<p>Figure 4. BRATA asking access to accessibility services and showing a black screen to potentially hide automated actions</p>
+<p>At this point, the app is completely hidden from the user, running in the background in constant communication with a command and control server run by the threat actors. The only user interface that we saw when we analyzed BRATA after the access to accessibility services was granted was the following screen, created by the malware to steal the device PIN and use it to unlock it when the phone is unattended. The screen asks the user to confirm the PIN, validating it with the real one because when an incorrect PIN is entered, an error message is shown and the screen will not disappear until the correct PIN is entered:</p>
+<p><img loading="lazy" decoding="async" class="size-full wp-image-119911 aligncenter" src="https://www.mcafee.com/wp-content/uploads/2021/04/6.png" alt="" width="418" height="825"></p>
+<p>Figure 5. BRATA attempting to steal device PIN and confirming if the correct one is provided</p>
+<h2><strong>BRATA capabilities</strong></h2>
+<p>Once the malicious app is executed and accessibility permissions have been granted, BRATA can perform almost any action in the compromised device. Here’s the list of commands that we found in all the payloads that we have analyzed so far:</p>
+<ul>
+<li>Steal lock screen (PIN/Password/Pattern)</li>
+<li>Screen Capture: Records the device’s screen and sends screenshots to the remote server</li>
+<li>Execute Action: Interact with user’s interface by abusing accessibility services</li>
+<li>Unlock Device: Use stolen PIN/Password/Pattern to unlock the device</li>
+<li>Start/Schedule activity lunch: Opens a specific activity provided by the remote server</li>
+<li>Start/Stop Keylogger: Captures user’s input on editable fields and leaks that to a remote server</li>
+<li>UI text injection: Injects a string provided by the remote server in an editable field</li>
+<li>Hide/Unhide Incoming Calls: Sets the ring volume to 0 and creates a full black screen to hide an incoming call</li>
+<li>Clipboard manipulation: Injects a string provided by the remote server in the clipboard</li>
+</ul>
+<p>In addition to the commands above, BRATA also performs automated actions by abusing accessibility services to hide itself from the user or automatically grant privileges to itself:</p>
+<ul>
+<li>Hides the media projection warning message that explicitly warns the user that the app will start capturing everything displayed on the screen.</li>
+<li>Grants itself any permissions by clicking on the “Allow” button when the permission dialog appears in the screen.</li>
+<li>Disables Google Play Store and therefore Google Play Protect.</li>
+<li>Uninstalls itself in case that the Settings interface of itself with the buttons “Uninstall” and “Force Stop” appears in the screen.</li>
+</ul>
+<h2><strong>Geographical expansion and Banking Trojan Functionality</strong></h2>
+<p>Earlier BRATA versions like OutProtect and PrivacyTitan were designed to target Brazilian users only by limiting its execution to devices set to the Portuguese language in Brazil. However, in June we noticed that threat actors behind BRATA started to add support to other languages like Spanish and English. Depending on the language configured in the device, the malware suggested that one of the following three apps needed an urgent update: WhatsApp (Spanish), a non-existent PDF Reader (Portuguese) and Chrome (English):</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-large wp-image-119908" src="https://www.mcafee.com/wp-content/uploads/2021/04/5-1024x583.png" alt="" width="1024" height="583"></p>
+<p>Figure 6. Apps falsely asked to be updated depending on the device language</p>
+<p>In addition to the localization of the user-interface strings, we also noticed that threat actors have updated the list of targeted financial apps to add some from Spain and USA. In September, the target list had around 52 apps but only 32 had phishing URLs. Also, from the 20 US banking apps present in the last target list only 5 had phishing URLs. Here’s an example of phishing websites that will be displayed to the user if specific US banking apps are present in the compromised device:</p>
+<p><img loading="lazy" decoding="async" class="alignnone wp-image-119905 size-large" src="https://www.mcafee.com/wp-content/uploads/2021/04/4-1024x427.png" alt="" width="1024" height="427"></p>
+<p>Figure 7. Examples of phishing websites pretending to be from US banks</p>
+<h2><strong>Multiple Obfuscation Layers and Stages</strong></h2>
+<p>Throughout 2020, BRATA constantly evolved, adding different obfuscation layers to impede its analysis and detection. One of the first major changes was moving its core functionality to a remote server so it can be easily updated without changing the original malicious application. The same server is used as a first point of contact to register the infected device, provide an updated list of targeted financial apps, and then deliver the IP address and port of the server that will be used by the attackers to execute commands remotely on the compromised device:</p>
+<p> </p>
+<p><img loading="lazy" decoding="async" class="alignnone size-full wp-image-119902" src="https://www.mcafee.com/wp-content/uploads/2021/04/3.png" alt="" width="816" height="430">Figure 8. BRATA high level network communication</p>
+<p>Additional protection layers include string obfuscation, country and language check, encryption of certain key strings in assets folder, and, in latest variants, the use of a commercial packer that further prevents the static and dynamic analysis of the malicious apps. The illustration below provides a summary of the different protection layers and execution stages present in the latest BRATA variants:</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-large wp-image-119899" src="https://www.mcafee.com/wp-content/uploads/2021/04/2-1024x534.png" alt="" width="1024" height="534"></p>
+<p>Figure 9. BRATA protection layers and execution stages</p>
+<h2><strong>Prevention and defense</strong></h2>
+<p>In order get infected with BRATA ,users must install the malicious application from Google Play so below are some recommendations to avoid being tricked by this or any other Android threats that use social engineering to convince users to install malware that looks legitimate:</p>
+<ul>
+<li>Don’t trust an Android application just because it’s available in the official store. In this case, victims are mainly lured to install an app that promises a more secure device by offering a fake update. Keep in mind that in Android updates are installed automatically via Google Play so users shouldn’t require the installation of a third-party app to have the device up to date.</li>
+<li><a href="https://www.mcafeemobilesecurity.com/">McAfee Mobile Security</a> will alert users if they are attempting to install or execute a malware even if it’s downloaded from Google Play. We recommend users to have a reliable and updated antivirus installed on their mobile devices to detect this and other malicious applications.</li>
+<li>Do not click on suspicious links received from text messages or social media, particularly from unknown sources. Always double check by other means if a contact that sends a link without context was really sent by that person, because it could lead to the download of a malicious application.</li>
+<li>Before installing an app, check the developer information, requested permissions, the number of installations, and the content of the reviews. Sometimes applications could have very good rating but most of the reviews could be fake, such as we uncovered in <a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/android-leifaccess-a-is-the-silent-fake-reviewer-trojan/">Android/LeifAccess</a>. Be aware that ranking manipulation happens and that reviews are not always trustworthy.</li>
+</ul>
+<p>The activation of accessibility services is very sensitive in Android and key to the successful execution of this banking trojan because, once the access to those services is granted, BRATA can perform all the malicious activities and take control of the device. For this reason, Android users must be very careful when granting this access to any app.</p>
+<p>Accessibility services are so powerful that in hands of a malicious app they could be used to fully compromise your device data, your online banking and finances, and your digital life overall.</p>
+<h2><strong>BRATA Android malware continues to evolve—another good reason for protecting mobile devices</strong></h2>
+<p>When BRATA was initially discovered in 2019 and named “<a href="https://securelist.com/spying-android-rat-from-brazil-brata/92775/">Brazilian Android RAT</a>” by Kaspersky, it was said that, theoretically, the malware can be used to target other users if the cybercriminals behind this threat wanted to do it. Based on the newest variants found in 2020, the theory has become reality, showing that this threat is currently very active, constantly adding new targets, new languages and new protection layers to make its detection and analysis more difficult.</p>
+<p>In terms of functionality, BRATA is just another example of how powerful the (ab)use of accessibility services is and how, with just a little bit of social engineering and persistence, cybercriminals can trick users into granting this access to a malicious app and basically getting total control of the infected device. By stealing the PIN, Password or Pattern, combined with the ability to record the screen, click on any button and intercept anything that is entered in an editable field, malware authors can virtually get any data they want, including banking credentials via phishing web pages or even directly from the apps themselves, while also hiding all these actions from the user.</p>
+<p>Judging by our findings, the number of apps found in Google Play in 2020 and the increasing number of targeted financial apps, it looks like BRATA will continue to evolve, adding new functionality, new targets, and new obfuscation techniques to target as many users as possible, while also attempting to reduce the risk of being detected and removed from the Play store.</p>
+<p><a href="https://www.mcafeemobilesecurity.com/" target="_blank" rel="noopener noreferrer">McAfee Mobile Security</a> detects this threat as Android/Brata. To protect yourselves from this and similar threats, employ security software on your mobile devices and think twice before granting access to accessibility services to suspicious apps, even if they are downloaded from trusted sources like Google Play.</p>
+<h3><strong>Appendix</strong></h3>
+<h2><strong>Techniques, Tactics and Procedures (TTPS)</strong></h2>
+<p><img loading="lazy" decoding="async" class="alignnone wp-image-119896 size-full" src="https://www.mcafee.com/wp-content/uploads/2021/04/1.png" alt="" width="936" height="474"></p>
+<p>Figure 10. MITRE ATT&amp;CK Mobile for BRATA</p>
+<p><strong>&lt;h3&gt;Indicators of compromise</strong></p>
+<p>Apps:</p>
+<table width="632">
+<tbody>
+<tr>
+<td width="399">SHA256</td>
+<td width="171">Package Name</td>
+<td width="61">Installs</td>
+</tr>
+<tr>
+<td width="399">4cdbd105ab8117620731630f8f89eb2e6110dbf6341df43712a0ec9837c5a9be</td>
+<td width="171">com.outprotect.android</td>
+<td width="61">1,000+</td>
+</tr>
+<tr>
+<td width="399">d9bc87ab45b0c786aa09f964a8101f6df7ea76895e2e8438c13935a356d9116b</td>
+<td width="171">com.privacytitan.android</td>
+<td width="61">1,000+</td>
+</tr>
+<tr>
+<td width="399">f9dc40a7dd2a875344721834e7d80bf7dbfa1bf08f29b7209deb0decad77e992</td>
+<td width="171">com.greatvault.mobile</td>
+<td width="61">10,000+</td>
+</tr>
+<tr>
+<td width="399">e00240f62ec68488ef9dfde705258b025c613a41760138b5d9bdb2fb59db4d5e</td>
+<td width="171">com.pw.secureshield</td>
+<td width="61">5,000+</td>
+</tr>
+<tr>
+<td width="399">2846c9dda06a052049d89b1586cff21f44d1d28f153a2ff4726051ac27ca3ba7</td>
+<td width="171">com.defensescreen.application</td>
+<td width="61">10,000+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p>URLs:</p>
+<ul>
+<li>bialub[.]com</li>
+<li>brorne[.]com</li>
+<li>jachof[.]com</li>
+</ul>
+<p> </p>
+<div class="blog-promo-blade one">
+<div class="thumbnail"><a href="https://www.mcafee.com/enterprise/en-us/assets/reports/rp-brata.pdf" target="_blank" rel="noopener noreferrer"><img decoding="async" src="https://www.mcafee.com/wp-content/uploads/2021/04/Lock-e1617651225265.jpeg'" alt=""></a></div>
+<div class="copy">
+<h3><a href="https://www.mcafee.com/enterprise/en-us/assets/reports/rp-brata.pdf" target="_blank" rel="noopener noreferrer">Technical Analysis of BRATA Apps</a></h3>
+<p>This paper will analyze five different “Brazilian Remote Access Tool Android” (BRATA) apps found in Google Play during 2020.</p>
+<p><a class="btn red" href="https://www.mcafee.com/enterprise/en-us/assets/reports/rp-brata.pdf" target="_blank" rel="noopener noreferrer">View Now</a></p>
+</div>
+</div>
+<p>The post <a rel="nofollow" href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/brata-keeps-sneaking-into-google-play-now-targeting-usa-and-spain/">BRATA Keeps Sneaking into Google Play, Now Targeting USA and Spain</a> appeared first on <a rel="nofollow" href="https://www.mcafee.com/blogs">McAfee Blogs</a>.</p>
+</article>
+    <nav class="article-pagination shell" aria-label="More articles"><a href="../mcafee-defenders-blog-cuba-ransomware-campaign/"><span>Previous</span><strong>McAfee Defender’s Blog: Cuba Ransomware Campaign</strong></a><a class="next" href="../ai-is-alive-but-not-without-our-help/"><span>Next</span><strong>AI Is Alive! But Not Without Our Help</strong></a></nav>
+    <section class="article-cta"><div class="shell"><span class="kicker">Continue exploring</span><h2>More signal. Less noise.</h2><a class="button button-primary" href="../#latest">Browse all research →</a></div></section>
+  </main>
+  <footer><div class="shell footer-bottom"><span>© 2026 HacksRelease. Discover Cybersecurity.</span><span><a href="../">Home</a><a href="../sitemap.xml">Sitemap</a></span></div></footer>
+</body></html>

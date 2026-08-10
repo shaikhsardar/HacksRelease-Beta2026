@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cuba Ransomware Overview Over the past year, we have seen ransomware attackers change the way">
+  <meta name="author" content="HacksRelease">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="McAfee Defender’s Blog: Cuba Ransomware Campaign">
+  <meta property="og:description" content="Cuba Ransomware Overview Over the past year, we have seen ransomware attackers change the way">
+  <meta property="og:url" content="https://hacksrelease.com/mcafee-defenders-blog-cuba-ransomware-campaign/">
+  
+  <link rel="canonical" href="https://hacksrelease.com/mcafee-defenders-blog-cuba-ransomware-campaign/">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script defer src="../article.js"></script>
+  <title>McAfee Defender’s Blog: Cuba Ransomware Campaign — HacksRelease</title>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article">Skip to article</a>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <header class="site-header article-header"><div class="shell nav-wrap">
+    <a class="brand" href="../" aria-label="HacksRelease home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>HACKS<span>RELEASE</span></span></a>
+    <nav class="nav" id="primaryNav" aria-label="Primary navigation"><a href="../#latest">Latest</a><a href="../?category=cyber-security#latest">Cyber Security</a><a href="../?category=hacking-news#latest">Hacking News</a><a href="../#newsletter">Briefing</a></nav>
+    <div class="nav-actions"><button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8a8.5 8.5 0 1 0 11.3 11.3Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span></button></div>
+  </div></header>
+  <main id="article">
+    <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>McAfee Defender’s Blog: Cuba Ransomware Campaign</h1><p class="article-deck">Cuba Ransomware Overview Over the past year, we have seen ransomware attackers change the way</p><div class="article-byline"><strong>HacksRelease</strong><span>Apr 06, 2021</span><span id="readTime"></span></div></header>
+    
+    <article class="article-content shell"><div><img loading="lazy" decoding="async" width="300" height="169" src="https://www.mcafee.com/wp-content/uploads/2021/04/Lock-e1617651225265-300x169.jpeg" class="attachment-medium size-medium wp-post-image" alt=""></div>
+<h2>Cuba Ransomware Overview</h2>
+<p>Over the past year, we have seen ransomware attackers change the way they have responded to organizations that have either chosen to not pay the ransom or have recovered their data via some other means. At the end of the day, fighting ransomware has resulted in the bad actors’ loss of revenue. Being the creative bunch they are, they have resorted to data dissemination if the ransom is not paid. This means that significant exposure could still exist for your organization, even if you were able to recover from the attack.</p>
+<p>Cuba ransomware, no newcomer to the game, has recently introduced this behavior.</p>
+<p>This blog is focused on how to build an adaptable security architecture to increase your resilience against these types of attacks and specifically, how McAfee’s portfolio delivers the capability to prevent, detect and respond against the tactics and techniques used in the Cuba Ransomware Campaign.</p>
+<h2>Gathering Intelligence on Cuba Ransomware</h2>
+<p>As always, building adaptable defensive architecture starts with intelligence. In most organizations, the Security Operations team is responsible for threat intelligence analysis, as well as threat and incident response. McAfee Insights (<a href="https://www.mcafee.com/enterprise/en-us/lp/insights-dashboard.html">https://www.mcafee.com/enterprise/en-us/lp/insights-dashboard1.html#</a>) is a great tool for the threat intel analyst and threat responder. The Insights Dashboard identifies prevalence and severity of emerging threats across the globe which enables the Security Operations Center (SOC) to prioritize threat response actions and gather relevant cyber threat intelligence (CTI) associated with the threat, in this case the Cuba ransomware campaign. The CTI is provided in the form of technical indicators of compromise (IOCs) as well as MITRE ATT&amp;CK framework tactics and techniques. As a threat intel analyst or responder you can drill down to gather more specific information on Cuba ransomware, such as prevalence and links to other sources of information. You can further drill down to gather more specific actionable intelligence such as indicators of compromise and tactics/techniques aligned to the MITRE ATT&amp;CK framework.</p>
+<p>From the McAfee Advanced Threat Research (ATR) <a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/mcafee-atr-threat-report-a-quick-primer-on-cuba-ransomware">blog</a>, you can see that Cuba ransomware leverages tactics and techniques common to other APT campaigns. Currently, the Initial Access vector is not known. It could very well be spear phishing, exploited system tools and signed binaries, or a multitude of other popular methods.</p>
+<h2>Defensive Architecture Overview</h2>
+<p>Today’s digital enterprise is a hybrid environment of on-premise systems and cloud services with multiple entry points for attacks like Cuba ransomware. The work from home operating model forced by COVID-19 has only expanded the attack surface and increased risk for successful spear phishing attacks if organizations did not adapt their security posture and increase training for remote workers. Mitigating the risk of attacks like Cuba ransomware requires a security architecture with the right controls at the device, on the network and in security operations (SecOps). The Center for Internet Security (CIS) <a href="https://www.cisecurity.org/controls/cis-controls-list/">Top 20 Cyber Security Controls</a> provides a good guide to build that architecture. As indicated earlier, the exact entry vector used by Cuba ransomware is currently unknown, so what follows, here, are more generalized recommendations for protecting your enterprise.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-119722" src="https://www.mcafee.com/wp-content/uploads/2021/04/defensive-architecture.png" alt="" width="975" height="611"></p>
+<h2>Initial Access Stage Defensive Overview</h2>
+<p>According to Threat Intelligence and Research, the initial access for Cuba ransomware is not currently known. As attackers can leverage many popular techniques for initial access, it is best to validate efficacy on all layers of defenses. This includes user awareness training and response procedures, intelligence and behavior-based malware defenses on email systems, web proxy and endpoint systems, and finally SecOps playbooks for early detection and response against suspicious email attachments or other phishing techniques. The following chart summarizes the controls expected to have the most effect against initial stage techniques and the McAfee solutions to implement those controls where applicable.</p>
+<table width="623">
+<tbody>
+<tr>
+<td width="92"><strong>MITRE Tactic</strong></td>
+<td width="117"><strong>MITRE Techniques</strong></td>
+<td width="180"><strong>CSC Controls</strong></td>
+<td width="234"><strong>McAfee Capability</strong></td>
+</tr>
+<tr>
+<td width="92">Initial Access</td>
+<td width="117">Spear Phishing Attachments (T1566.001)</td>
+<td width="180"><strong>CSC 7</strong> – Email and Web Browser Protection</p>
+<p><strong>CSC 8</strong> – Malware Defenses</p>
+<p><strong>CSC 17</strong> – User Awareness</p>
+</td>
+<td width="234">Endpoint Security Platform 10.7, Threat Prevention, Adaptive Threat Protection,</p>
+<p>Web Gateway (MWG), Advanced Threat Defense, Web Gateway Cloud Service (WGCS)</p>
+</td>
+</tr>
+<tr>
+<td width="92">Initial Access</td>
+<td width="117">Spear Phishing Link (T1566.002)</td>
+<td width="180"><strong>CSC 7</strong> – Email and Web Browser Protection</p>
+<p><strong>CSC 8</strong> – Malware Defenses</p>
+<p><strong>CSC 17</strong> – User Awareness</p>
+</td>
+<td width="234">Endpoint Security Platform 10.7, Threat Prevention, Adaptive Threat Protection,</p>
+<p>Web Gateway (MWG), Advanced Threat Defense, Web Gateway Cloud Service (WGCS)</p>
+</td>
+</tr>
+<tr>
+<td width="92">Initial Access</td>
+<td width="117">Spear Phishing (T1566.003) Service</td>
+<td width="180"><strong>CSC 7</strong> – Email and Web Browser Protection</p>
+<p><strong>CSC 8</strong> – Malware Defenses</p>
+<p><strong>CSC 17</strong> – User Awareness</p>
+</td>
+<td width="234">Endpoint Security Platform 10.7, Threat Prevention, Adaptive Threat Protection,</p>
+<p>Web Gateway (MWG), Advanced Threat Defense, Web Gateway Cloud Service (WGCS)</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>For additional information on how McAfee can protect against suspicious email attachments, review this additional blog post: <a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/mcafee-protects-against-suspicious-email-attachments/">https://www.mcafee.com/blogs/other-blogs/mcafee-labs/mcafee-protects-against-suspicious-email-attachments/</a></p>
+<h2>Exploitation Stage Defensive Overview</h2>
+<p>The exploitation stage is where the attacker gains access to the target system. Protection against Cuba ransomware at this stage is heavily dependent on adaptable anti-malware on both end user devices and servers, restriction of application execution, and security operations tools like endpoint detection and response sensors.</p>
+<p>McAfee Endpoint Security 10.7 provides a defense in depth capability, including signatures and threat intelligence, to cover known bad indicators or programs, as well as machine-learning and behavior-based protection to reduce the attack surface against Cuba ransomware and detect new exploitation attack techniques. If the initial entry vector is a weaponized Word document with links to external template files on a remote server, for example, McAfee Threat Prevention and Adaptive Threat Protection modules protect against these techniques.</p>
+<p>The following chart summarizes the critical security controls expected to have the most effect against exploitation stage techniques and the McAfee solutions to implement those controls where applicable.</p>
+<table width="623">
+<tbody>
+<tr>
+<td width="106"><strong>MITRE Tactic</strong></td>
+<td width="124"><strong>MITRE Techniques</strong></td>
+<td width="165"><strong>CSC Controls</strong></td>
+<td width="228"><strong>McAfee Portfolio Mitigation</strong></td>
+</tr>
+<tr>
+<td width="106">Execution</td>
+<td width="124">User Execution (T1204)</td>
+<td width="165"><strong>CSC 5 </strong>Secure Configuration</p>
+<p><strong>CSC 8 </strong>Malware Defenses</p>
+<p><strong>CSC 17</strong> Security Awareness</p>
+</td>
+<td width="228">Endpoint Security Platform 10.7, Threat Prevention, Adaptive Threat Protection, Application Control (MAC), Web Gateway and Network Security Platform</td>
+</tr>
+<tr>
+<td width="106">Execution</td>
+<td width="124">Command and Scripting Interpreter (T1059)</p>
+<p> </p>
+</td>
+<td width="165"><strong>CSC 5 </strong>Secure Configuration</p>
+<p><strong>CSC 8 </strong>Malware Defenses</p>
+</td>
+<td width="228">Endpoint Security Platform 10.7, Threat Prevention, Adaptive Threat Protection, Application Control (MAC), MVISION EDR</td>
+</tr>
+<tr>
+<td width="106">Execution</td>
+<td width="124">Shared Modules (T1129)</td>
+<td width="165"><strong>CSC 5 </strong>Secure Configuration</p>
+<p><strong>CSC 8 </strong>Malware Defenses</p>
+</td>
+<td width="228">Endpoint Security Platform 10.7, Threat Prevention, Adaptive Threat Protection, Application Control (MAC)</td>
+</tr>
+<tr>
+<td width="106">Persistence</td>
+<td width="124">Boot or Autologon Execution (T1547)</td>
+<td width="165"><strong>CSC 5 </strong>Secure Configuration</p>
+<p><strong>CSC 8 </strong>Malware Defenses</p>
+</td>
+<td width="228">Endpoint Security Platform 10.7 Threat Prevention, MVISION EDR</td>
+</tr>
+<tr>
+<td width="106">Defensive Evasion</td>
+<td width="124">Template Injection (T1221)</td>
+<td width="165"><strong>CSC 5 </strong>Secure Configuration</p>
+<p><strong>CSC 8 </strong>Malware Defenses</p>
+</td>
+<td width="228">Endpoint Security Platform 10.7, Threat Prevention, Adaptive Threat Protection, MVISION EDR</td>
+</tr>
+<tr>
+<td width="106">Defensive Evasion</td>
+<td width="124">Signed Binary Proxy Execution (T1218)</td>
+<td width="165"><strong>CSC 4 </strong>Control Admin Privileges</p>
+<p><strong>CSC 5 </strong>Secure Configuration</p>
+<p><strong>CSC 8 </strong>Malware Defenses</p>
+</td>
+<td width="228">Endpoint Security Platform 10.7, Threat Prevention, Adaptive Threat Protection, Application Control, MVISION EDR</td>
+</tr>
+<tr>
+<td width="106">Defensive Evasion</td>
+<td width="124">Deobfuscate/Decode Files or Information (T1027)</p>
+<p> </p>
+</td>
+<td width="165"><strong>CSC 5 </strong>Secure Configuration</p>
+<p><strong>CSC 8 </strong>Malware Defenses</p>
+</td>
+<td width="228">Endpoint Security Platform 10.7, Threat Prevention, Adaptive Threat Protection, MVISION EDR</td>
+</tr>
+</tbody>
+</table>
+<p>For more information on how McAfee Endpoint Security 10.7 can prevent some of the techniques used in the Cuba ransomware exploit stage, review this additional blog post: <a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/mcafee-amsi-integration-protects-against-malicious-scripts/">https://www.mcafee.com/blogs/other-blogs/mcafee-labs/mcafee-amsi-integration-protects-against-malicious-scripts/</a></p>
+<h2>Impact Stage Defensive Overview</h2>
+<p>The impact stage is where the attacker encrypts the target system, data and perhaps moves laterally to other systems on the network. Protection at this stage is heavily dependent on adaptable anti-malware on both end user devices and servers, network controls and security operation’s capability to monitor logs for anomalies in privileged access or network traffic. The following chart summarizes the controls expected to have the most effect against impact stage techniques and the McAfee solutions to implement those controls where applicable:</p>
+<p>The public leak site of Cuba ransomware can be found via TOR: http://cuba4mp6ximo2zlo[.]onion/</p>
+<table width="617">
+<tbody>
+<tr>
+<td width="101"><strong>MITRE Tactic</strong></td>
+<td width="126"><strong>MITRE Techniques</strong></td>
+<td width="111"><strong>CSC Controls</strong></td>
+<td width="279"><strong>McAfee Portfolio Mitigation</strong></td>
+</tr>
+<tr>
+<td width="101">Discovery</td>
+<td width="126">Account Discovery (T1087)</td>
+<td width="111"><strong>CSC 4 </strong>Control Use of Admin Privileges</p>
+<p><strong>CSC 5 </strong>Secure Configuration</p>
+<p><strong>CSC 6 </strong>Log Analysis</p>
+</td>
+<td width="279">MVISION EDR, MVISION Cloud, Cloud Workload Protection</td>
+</tr>
+<tr>
+<td width="101">Discovery</td>
+<td width="126">System Information Discovery (T1082)</td>
+<td width="111"><strong>CSC 4 </strong>Control Use of Admin Privileges</p>
+<p><strong>CSC 5 </strong>Secure Configuration</p>
+<p><strong>CSC 6 </strong>Log Analysis</p>
+</td>
+<td width="279">MVISION EDR, MVISION Cloud, Cloud Workload Protection</td>
+</tr>
+<tr>
+<td width="101">Discovery</td>
+<td width="126">System Owner/User Discovery (T1033)</td>
+<td width="111"><strong>CSC 4 </strong>Control Use of Admin Privileges</p>
+<p><strong>CSC 5 </strong>Secure Configuration</p>
+<p><strong>CSC 6 </strong>Log Analysis</p>
+</td>
+<td width="279">MVISION EDR, MVISION Cloud, Cloud Workload Protection</td>
+</tr>
+<tr>
+<td width="101">Command and Control</td>
+<td width="126">Encrypted Channel (T1573)</td>
+<td width="111"><strong>CSC 8 </strong>Malware Defenses</p>
+<p><strong>CSC 12 </strong>Boundary Defenses</p>
+</td>
+<td width="279">Web Gateway, Network Security Platform</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<h2>Hunting for Cuba Ransomware Indicators</h2>
+<p>As a threat intel analyst or hunter, you might want to quickly scan your systems for any indicators you received on Cuba ransomware. Of course, you can do that manually by downloading a list of indicators and searching with available tools. However, if you have MVISION EDR and Insights, you can do that right from the console, saving precious time. Hunting the attacker can be a game of inches so every second counts. Of course, if you found infected systems or systems with indicators, you can take action to contain and start an investigation for incident response immediately from the MVISION EDR console.</p>
+<p>In addition to these IOCs, YARA rules are available in our <a href="https://www.mcafee.com/enterprise/en-us/assets/reports/rp-cuba-ransomware.pdf">technical analysis of Cuba ransomware</a>.</p>
+<h2>IOCs:</h2>
+<p><strong>Files:</strong></p>
+<p>151.bat</p>
+<p>151.ps1</p>
+<p>Kurva.ps1</p>
+<p><strong> </strong></p>
+<p><strong>Email addresses:</strong></p>
+<p>under_amur@protonmail[.]ch</p>
+<p>helpadmin2@cock[.]li</p>
+<p>helpadmin2@protonmail[.]com</p>
+<p>iracomp2@protonmail[.]ch</p>
+<p>fedelsupportagent@cock.li</p>
+<p>admin@cuba-supp.com</p>
+<p>cuba_support@exploit.im</p>
+<p> </p>
+<p><strong>Domain:</strong></p>
+<p>kurvalarva[.]com</p>
+<p> </p>
+<p><strong>Script for lateral movement and deployment:</strong></p>
+<p>54627975c0befee0075d6da1a53af9403f047d9e367389e48ae0d25c2a7154bc</p>
+<p>c385ef710cbdd8ba7759e084051f5742b6fa8a6b65340a9795f48d0a425fec61</p>
+<p>40101fb3629cdb7d53c3af19dea2b6245a8d8aa9f28febd052bb9d792cfbefa6</p>
+<p> </p>
+<p><strong>Cuba Ransomware:</strong></p>
+<p>c4b1f4e1ac9a28cc9e50195b29dde8bd54527abc7f4d16899f9f8315c852afd4</p>
+<p>944ee8789cc929d2efda5790669e5266fe80910cabf1050cbb3e57dc62de2040<br />
+78ce13d09d828fc8b06cf55f8247bac07379d0c8b8c8b1a6996c29163fa4b659<br />
+33352a38454cfc247bc7465bf177f5f97d7fd0bd220103d4422c8ec45b4d3d0e</p>
+<p>672fb249e520f4496e72021f887f8bb86fec5604317d8af3f0800d49aa157be1<br />
+e942a8bcb3d4a6f6df6a6522e4d5c58d25cdbe369ecda1356a66dacbd3945d30</p>
+<p>907f42a79192a016154f11927fbb1e6f661f679d68947bddc714f5acc4aa66eb<br />
+28140885cf794ffef27f5673ca64bd680fc0b8a469453d0310aea439f7e04e64<br />
+271ef3c1d022829f0b15f2471d05a28d4786abafd0a9e1e742bde3f6b36872ad<br />
+6396ea2ef48aa3d3a61fb2e1ca50ac3711c376ec2b67dbaf64eeba49f5dfa9df</p>
+<p>bda4bddcbd140e4012bab453e28a4fba86f16ac8983d7db391043eab627e9fa1</p>
+<p>7a17f344d916f7f0272b9480336fb05d33147b8be2e71c3261ea30a32d73fecb</p>
+<p>c206593d626e1f8b9c5d15b9b5ec16a298890e8bae61a232c2104cbac8d51bdd</p>
+<p>9882c2f5a95d7680626470f6c0d3609c7590eb552065f81ab41ffe074ea74e82</p>
+<p>c385ef710cbdd8ba7759e084051f5742b6fa8a6b65340a9795f48d0a425fec61<br />
+54627975c0befee0075d6da1a53af9403f047d9e367389e48ae0d25c2a7154bc<br />
+1f825ef9ff3e0bb80b7076ef19b837e927efea9db123d3b2b8ec15c8510da647<br />
+40101fb3629cdb7d53c3af19dea2b6245a8d8aa9f28febd052bb9d792cfbefa6</p>
+<p>00ddbe28a31cc91bd7b1989a9bebd43c4b5565aa0a9ed4e0ca2a5cfb290475ed</p>
+<p>729950ce621a4bc6579957eabb3d1668498c805738ee5e83b74d5edaf2f4cb9e</p>
+<p> </p>
+<h2>MITRE ATT&amp;CK Techniques:</h2>
+<table>
+<tbody>
+<tr>
+<td width="107">Tactic</td>
+<td width="201">Technique</td>
+<td width="161">Observable</td>
+<td width="162">IOCs</td>
+</tr>
+<tr>
+<td width="107">Execution</td>
+<td width="201">Command and Scripting Interpreter: PowerShell (T1059.001)</td>
+<td width="161">Cuba team is using PowerShell payload to drop Cuba ransomware</td>
+<td width="162">f739977004981fbe4a54bc68be18ea79</p>
+<p>68a99624f98b8cd956108fedcc44e07c</p>
+<p>bdeb5acc7b569c783f81499f400b2745</p>
+<p> </p>
+</td>
+</tr>
+<tr>
+<td width="107">Execution</td>
+<td width="201">System Services: Service Execution (T1569.002)</td>
+<td width="161"></td>
+<td width="162"> </p>
+<p> </p>
+</td>
+</tr>
+<tr>
+<td width="107">Execution</td>
+<td width="201">Shared Modules (T1129)</td>
+<td width="161">Cuba ransomware links function at runtime</td>
+<td width="162">Functions:</p>
+<p>“GetModuleHandle”</p>
+<p>“GetProcAddress”</p>
+<p>“GetModuleHandleEx”</p>
+</td>
+</tr>
+<tr>
+<td width="107">Execution</td>
+<td width="201">Command and Scripting Interpreter (T1059)</td>
+<td width="161">Cuba ransomware accepts command line arguments</td>
+<td width="162">Functions:</p>
+<p>“GetCommandLine”</p>
+</td>
+</tr>
+<tr>
+<td width="107">Persistence</td>
+<td width="201">Create or Modify System Process: Windows Service (T1543.003)</td>
+<td width="161">Cuba ransomware can modify services</td>
+<td width="162">Functions:</p>
+<p>“OpenService”</p>
+<p>“ChangeServiceConfig”</p>
+</td>
+</tr>
+<tr>
+<td width="107">Privilege Escalation</td>
+<td width="201">Access Token Manipulation (T1134)</td>
+<td width="161">Cuba ransomware can adjust access privileges</td>
+<td width="162">Functions:</p>
+<p>“SeDebugPrivilege”</p>
+<p>“AdjustTokenPrivileges”</p>
+<p>“LookupPrivilegeValue”</p>
+</td>
+</tr>
+<tr>
+<td width="107">Defense Evasion</td>
+<td width="201">File and Directory Permissions Modification (T1222)</td>
+<td width="161">Cuba ransomware will set file attributes</td>
+<td width="162">Functions:</p>
+<p>“SetFileAttributes”</p>
+</td>
+</tr>
+<tr>
+<td width="107">Defense Evasion</td>
+<td width="201">Obfuscated files or Information (T1027)</td>
+<td width="161">Cuba ransomware is using xor algorithm to encode data</td>
+<td width="162"></td>
+</tr>
+<tr>
+<td width="107">Defense Evasion</td>
+<td width="201">Virtualization/Sandbox Evasion: System Checks</td>
+<td width="161">Cuba ransomware executes anti-vm instructions</td>
+<td width="162"></td>
+</tr>
+<tr>
+<td width="107">Discovery</td>
+<td width="201">File and Directory Discovery (T1083)</td>
+<td width="161">Cuba ransomware enumerates files</td>
+<td width="162">Functions:</p>
+<p>“FindFirstFile”</p>
+<p>“FindNextFile”</p>
+<p>“FindClose”</p>
+<p>“FindFirstFileEx”</p>
+<p>“FindNextFileEx”</p>
+<p>“GetFileSizeEx”</p>
+</td>
+</tr>
+<tr>
+<td width="107">Discovery</td>
+<td width="201">Process Discovery (T1057)</td>
+<td width="161">Cuba ransomware enumerates process modules</td>
+<td width="162">Functions:</p>
+<p>“K32EnumProcesses”</p>
+</td>
+</tr>
+<tr>
+<td width="107">Discovery</td>
+<td width="201">System Information Discovery (T1082)</td>
+<td width="161">Cuba ransomware can get keyboard layout, enumerates disks, etc</td>
+<td width="162">Functions:</p>
+<p>“GetKeyboardLayoutList”</p>
+<p>“FindFirstVolume”</p>
+<p>“FindNextVolume”</p>
+<p>“GetVolumePathNamesForVolumeName”</p>
+<p>“GetDriveType”</p>
+<p>“GetLogicalDriveStrings”</p>
+<p>“GetDiskFreeSpaceEx”</p>
+</td>
+</tr>
+<tr>
+<td width="107">Discovery</td>
+<td width="201">System Service Discovery (T1007)</td>
+<td width="161">Cuba ransomware can query service status</td>
+<td width="162">Functions:</p>
+<p>“QueryServiceStatusEx”</p>
+</td>
+</tr>
+<tr>
+<td width="107">Collection</td>
+<td width="201">Input Capture: Keylogging (T1056.001)</td>
+<td width="161">Cuba ransomware logs keystrokes via polling</td>
+<td width="162">Functions:</p>
+<p>“GetKeyState”</p>
+<p>“VkKeyScan”</p>
+</td>
+</tr>
+<tr>
+<td width="107">Impact</td>
+<td width="201">Service Stop (T1489)</td>
+<td width="161">Cuba ransomware can stop services</td>
+<td width="162"></td>
+</tr>
+<tr>
+<td width="107">Impact</td>
+<td width="201">Data encrypted for Impact (T1486)</td>
+<td width="161">Cuba ransomware encrypts data</td>
+<td width="162"></td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<h2>Proactively Detecting Cuba Ransomware Techniques</h2>
+<p>Many of the exploit stage techniques in this attack <strong><em>could</em></strong> use legitimate Windows processes and applications to either exploit or avoid detection. We discussed, above, how the Endpoint Protection Platform can disrupt weaponized documents but, by using MVISION EDR, you can get more visibility. As security analysts, we want to focus on suspicious techniques used by Initial Access, as this attack’s Initial Access is unknown.</p>
+<h2>Monitoring or Reporting on Cuba Ransomware Events</h2>
+<p>Events from McAfee Endpoint Protection and McAfee MVISION EDR play a key role in Cuba ransomware incident and threat response. McAfee ePO centralizes event collection from all managed endpoint systems. As a threat responder, you may want to create a dashboard for Cuba ransomware-related threat events to understand your current exposure.</p>
+<h2>Summary</h2>
+<p>To defeat targeted threat campaigns, defenders must collaborate internally and externally to build an adaptive security architecture which will make it harder for threat actors to succeed and build resilience in the business. This blog highlights how to use McAfee’s security solutions to prevent, detect and respond to Cuba ransomware and attackers using similar techniques.</p>
+<p>McAfee ATR is actively monitoring this campaign and will continue to update McAfee Insights and its social networking channels with new and current information. Want to stay ahead of the adversaries? Check out <a href="https://www.mcafee.com/enterprise/en-us/products/mvision-insights.html">McAfee Insights</a> for more information.</p>
+<p>The post <a rel="nofollow" href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/mcafee-defenders-blog-cuba-ransomware-campaign/">McAfee Defender’s Blog: Cuba Ransomware Campaign</a> appeared first on <a rel="nofollow" href="https://www.mcafee.com/blogs">McAfee Blogs</a>.</p>
+</article>
+    <nav class="article-pagination shell" aria-label="More articles"><a href="../mcafee-atr-threat-report-a-quick-primer-on-cuba-ransomware/"><span>Previous</span><strong>McAfee ATR Threat Report: A Quick Primer on Cuba Ransomware</strong></a><a class="next" href="../brata-keeps-sneaking-into-google-play-now-targeting-usa-and-spain/"><span>Next</span><strong>BRATA Keeps Sneaking into Google Play, Now Targeting USA and Spain</strong></a></nav>
+    <section class="article-cta"><div class="shell"><span class="kicker">Continue exploring</span><h2>More signal. Less noise.</h2><a class="button button-primary" href="../#latest">Browse all research →</a></div></section>
+  </main>
+  <footer><div class="shell footer-bottom"><span>© 2026 HacksRelease. Discover Cybersecurity.</span><span><a href="../">Home</a><a href="../sitemap.xml">Sitemap</a></span></div></footer>
+</body></html>

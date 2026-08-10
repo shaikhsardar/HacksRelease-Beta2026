@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This blog was written by Vallabh Chole &amp; Oliver Devane Over the years, the cybersecurity">
+  <meta name="author" content="HacksRelease">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hancitor Making Use of Cookies to Prevent URL Scraping">
+  <meta property="og:description" content="This blog was written by Vallabh Chole &amp; Oliver Devane Over the years, the cybersecurity">
+  <meta property="og:url" content="https://hacksrelease.com/hancitor-making-use-of-cookies-to-prevent-url-scraping/">
+  
+  <link rel="canonical" href="https://hacksrelease.com/hancitor-making-use-of-cookies-to-prevent-url-scraping/">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script defer src="../article.js"></script>
+  <title>Hancitor Making Use of Cookies to Prevent URL Scraping — HacksRelease</title>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article">Skip to article</a>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <header class="site-header article-header"><div class="shell nav-wrap">
+    <a class="brand" href="../" aria-label="HacksRelease home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>HACKS<span>RELEASE</span></span></a>
+    <nav class="nav" id="primaryNav" aria-label="Primary navigation"><a href="../#latest">Latest</a><a href="../?category=cyber-security#latest">Cyber Security</a><a href="../?category=hacking-news#latest">Hacking News</a><a href="../#newsletter">Briefing</a></nav>
+    <div class="nav-actions"><button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8a8.5 8.5 0 1 0 11.3 11.3Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span></button></div>
+  </div></header>
+  <main id="article">
+    <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>Hancitor Making Use of Cookies to Prevent URL Scraping</h1><p class="article-deck">This blog was written by Vallabh Chole &amp; Oliver Devane Over the years, the cybersecurity</p><div class="article-byline"><strong>HacksRelease</strong><span>Jul 08, 2021</span><span id="readTime"></span></div></header>
+    
+    <article class="article-content shell"><div><img decoding="async" width="300" height="147" src="https://www.mcafee.com/wp-content/uploads/2021/06/AdobeStock_349881038_614x300-1-300x147.jpg" class="attachment-medium size-medium wp-post-image" alt="Consejos para protegerte de quienes intentan hackear tus correos electrónicos" loading="lazy"></div>
+<p><em>This blog was written by Vallabh Chole &amp; Oliver Devane</em></p>
+<p>Over the years, the cybersecurity industry has seen many threats get taken down, such as the <a href="https://www.europol.europa.eu/newsroom/news/world%E2%80%99s-most-dangerous-malware-emotet-disrupted-through-global-action" target="_blank" rel="noopener">Emotet takedown in January 2021</a>. It doesn’t usually take long for another threat to attempt to fill the gap left by the takedown. Hancitor is one such threat.</p>
+<p>Like Emotet, Hancitor can send Malspams to spread itself and infect as many users as possible. Hancitor’s main purpose is to distribute other malware such as FickerStealer, Pony, CobaltStrike, Cuba Ransomware and Zeppelin Ransomware. The dropped Cobalt Strike beacons can then be used to move laterally around the infected environment and also execute other malware such as ransomware.</p>
+<p>This blog will focus on a new technique used by Hancitor created to prevent crawlers from accessing malicious documents used to download and execute the Hancitor payload.</p>
+<p>The infection flow of Hancitor is shown below:</p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-large wp-image-124642" src="https://www.mcafee.com/wp-content/uploads/2021/07/1-1-1024x455.png" alt="" width="1024" height="455"></p>
+<p>A victim will receive an email with a fake DocuSign template to entice them to click a link. This link leads him to feedproxy.google.com, a service that works similar to an RSS Feed and enables site owners to publish site updates to its users.</p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124645" src="https://www.mcafee.com/wp-content/uploads/2021/07/2-1.png" alt="" width="568" height="310"></p>
+<p>When accessing the link, the victim is redirected to the malicious site. The site will check the User-Agent of the browser and if it is a non-Windows User-Agent the victim will be redirected to google.com.</p>
+<p>If the victim is on a windows machine, the malicious site will create a cookie using JavaScript and then reload the site.</p>
+<p>The code to create the cookie is shown below:</p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124651" src="https://www.mcafee.com/wp-content/uploads/2021/07/3-1.png" alt="" width="936" height="606"></p>
+<p>The above code will write the Timezone to value ‘n’ and the time offset to UTC in value ‘d’ and set it into cookie header for an HTTP GET Request.</p>
+<p>For example, if this code is executed on a machine with timezone set as BST the values would be:</p>
+<p>d = 60</p>
+<p>n = “Europe/London”</p>
+<p>These values may be used to prevent further malicious activity or deploy a different payload depending on geo location.</p>
+<p>Upon reloading, the site will check if the cookie is present and if it is, it will present them with the malicious document.</p>
+<p>A WireShark capture of the malicious document which includes the cookie values is shown below:</p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124654" src="https://www.mcafee.com/wp-content/uploads/2021/07/4.png" alt="" width="608" height="768"></p>
+<p>The document will prompt them to enable macros and, when enabled, it will download the Hancitor DLL and then load it with Rundll32.</p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124657" src="https://www.mcafee.com/wp-content/uploads/2021/07/5-1.png" alt="" width="624" height="432"></p>
+<p>Hancitor will then communicate with its C&amp;C and deploy further payloads. If running on a Windows domain, it will download and deploy a Cobalt Strike beacon.</p>
+<p>Hancitor will also deploy SendSafe which is a spam module, and this will be used to send out malicious spam emails to infect more victims.</p>
+<h2>Conclusion</h2>
+<p>With its ability to send malicious spam emails and deploy Cobalt Strike beacons, we believe that Hancitor will be a threat closely linked to future ransomware attacks much like Emotet was. This threat also highlights the importance of constantly monitoring the threat landscape so that we can react quickly to evolving threats and protect our customers from them.</p>
+<h2>IOCs, Coverage, and MITRE</h2>
+<p>IOCs</p>
+<table>
+<tbody>
+<tr>
+<td width="77"><strong>IOC</strong></td>
+<td width="61"><strong>Type</strong></td>
+<td width="289"><strong>IOC</strong></td>
+<td width="102"><strong>Coverage</strong></td>
+<td width="94"><strong>Content Version</strong></td>
+</tr>
+<tr>
+<td width="77">Malicious Document</td>
+<td width="61">SHA256</td>
+<td width="289">e389a71dc450ab4077f5a23a8f798b89e4be65373d2958b0b0b517de43d06e3b</td>
+<td width="102">W97M/Dropper.hx</p>
+<p> </p>
+</td>
+<td width="94">4641</td>
+</tr>
+<tr>
+<td width="77">Hancitor DLL</td>
+<td width="61">SHA256</td>
+<td width="289">c703924acdb199914cb585f5ecc6b18426b1a730f67d0f2606afbd38f8132ad6</p>
+<p> </p>
+</td>
+<td width="102">Trojan-Hancitor.a</td>
+<td width="94">4644</td>
+</tr>
+<tr>
+<td width="77">Domain hosting Malicious Document</td>
+<td width="61">URL</td>
+<td width="289">http[:]//onyx-food[.]com/coccus.php</td>
+<td width="102">RED</td>
+<td width="94">N/A</td>
+</tr>
+<tr>
+<td width="77">Domain hosting Malicious Document</p>
+<p> </p>
+</td>
+<td width="61">URL</td>
+<td width="289">http[:]//feedproxy[.]google[.]com/~r/ugyxcjt/~3/4gu1Lcmj09U/coccus.php</td>
+<td width="128">RED</td>
+<td width="68">N/A</td>
+</tr>
+</tbody>
+</table>
+<p>Mitre</p>
+<table width="432">
+<tbody>
+<tr>
+<td width="94"><strong>Technique ID</strong></td>
+<td width="86"><strong>Tactic</strong></td>
+<td width="252"><strong>Technique details</strong></td>
+</tr>
+<tr>
+<td width="94">T1566.002</td>
+<td width="86">Initial Access</td>
+<td width="252">Spam mail with links</td>
+</tr>
+<tr>
+<td width="94">T1204.001</td>
+<td width="86">Execution</td>
+<td width="252">User Execution by opening link.</td>
+</tr>
+<tr>
+<td width="94">T1204.002</td>
+<td width="86">Execution</td>
+<td width="252">Executing downloaded doc</td>
+</tr>
+<tr>
+<td width="94">T1218</td>
+<td width="86">Defence Evasion</td>
+<td width="252">Signed Binary Execution Rundll32</td>
+</tr>
+<tr>
+<td width="94">T1055</td>
+<td width="86">Defence Evasion</td>
+<td width="252">Downloaded binaries are injected into svchost for execution</td>
+</tr>
+<tr>
+<td width="94">T1482</td>
+<td width="86">Discovery</td>
+<td width="252">Domain Trust Discovery</td>
+</tr>
+<tr>
+<td width="94">T1071</td>
+<td width="86">C&amp;C</td>
+<td width="252">HTTP protocol for communication</td>
+</tr>
+<tr>
+<td width="94">T1132</td>
+<td width="86">C&amp;C</td>
+<td width="252">Data is base64 encoded and xored</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p>
+<p>The post <a rel="nofollow" href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/hancitor-making-use-of-cookies-to-prevent-url-scraping/">Hancitor Making Use of Cookies to Prevent URL Scraping</a> appeared first on <a rel="nofollow" href="https://www.mcafee.com/blogs">McAfee Blogs</a>.</p>
+</article>
+    <nav class="article-pagination shell" aria-label="More articles"><a href="../microsoft-urges-customers-to-update-windows-as-soon-as-possible/"><span>Previous</span><strong>Microsoft Urges Customers to Update Windows as Soon as Possible</strong></a><a class="next" href="../test-page-issue/"><span>Next</span><strong>test page – issue</strong></a></nav>
+    <section class="article-cta"><div class="shell"><span class="kicker">Continue exploring</span><h2>More signal. Less noise.</h2><a class="button button-primary" href="../#latest">Browse all research →</a></div></section>
+  </main>
+  <footer><div class="shell footer-bottom"><span>© 2026 HacksRelease. Discover Cybersecurity.</span><span><a href="../">Home</a><a href="../sitemap.xml">Sitemap</a></span></div></footer>
+</body></html>

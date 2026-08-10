@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="0. Introduction John Lambert, a distinguished researcher specializing in threat intelligence at Microsoft, once said">
+  <meta name="author" content="HacksRelease">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="McAfee ATR Thinks in Graphs">
+  <meta property="og:description" content="0. Introduction John Lambert, a distinguished researcher specializing in threat intelligence at Microsoft, once said">
+  <meta property="og:url" content="https://hacksrelease.com/mcafee-atr-thinks-in-graphs/">
+  
+  <link rel="canonical" href="https://hacksrelease.com/mcafee-atr-thinks-in-graphs/">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script defer src="../article.js"></script>
+  <title>McAfee ATR Thinks in Graphs — HacksRelease</title>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article">Skip to article</a>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <header class="site-header article-header"><div class="shell nav-wrap">
+    <a class="brand" href="../" aria-label="HacksRelease home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>HACKS<span>RELEASE</span></span></a>
+    <nav class="nav" id="primaryNav" aria-label="Primary navigation"><a href="../#latest">Latest</a><a href="../?category=cyber-security#latest">Cyber Security</a><a href="../?category=hacking-news#latest">Hacking News</a><a href="../#newsletter">Briefing</a></nav>
+    <div class="nav-actions"><button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8a8.5 8.5 0 1 0 11.3 11.3Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span></button></div>
+  </div></header>
+  <main id="article">
+    <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>McAfee ATR Thinks in Graphs</h1><p class="article-deck">0. Introduction John Lambert, a distinguished researcher specializing in threat intelligence at Microsoft, once said</p><div class="article-byline"><strong>HacksRelease</strong><span>Mar 08, 2021</span><span id="readTime"></span></div></header>
+    
+    <article class="article-content shell"><div><img loading="lazy" decoding="async" width="274" height="300" src="https://www.mcafee.com/wp-content/uploads/2021/03/without-MITRE-technique-nodes-1-274x300.png" class="attachment-medium size-medium wp-post-image" alt=""></div>
+<h2><strong>0. Introduction</strong></h2>
+<p>John Lambert, a distinguished researcher specializing in threat intelligence at Microsoft, once said <a href="https://github.com/JohnLaTwC/Shared/blob/master/Defenders%20think%20in%20lists.%20Attackers%20think%20in%20graphs.%20As%20long%20as%20this%20is%20true%2C%20attackers%20win.md" target="_blank" rel="noopener noreferrer">these words</a> that changed perspectives: “Defenders think in lists. Attackers think in graphs.” This is true and, while it remains that way, attackers will win most of the time. However, the true power of graphs does not only reside in constructing them, but also in how we build them and what we do with them. For that, we need to reflect upon the nature of the data and how we can use graphs to make sense of it. I <a href="https://www.youtube.com/watch?v=2MBcGMSBC-U&amp;ab_channel=mitrecorp" target="_blank" rel="noopener noreferrer">presented</a> on this premise at the MITRE ATT&amp;CKcon Power Hour held in January 2021.</p>
+<p>At McAfee Advanced Threat Research (ATR), all threat intelligence relating to current campaigns, potential threats, and past and present attacks, is collated and normalized into a single truth, namely a highly redundant, scalable relational database instance, and disseminated into different categories, including but not limited to <a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK techniques</a> involved, tools used, threat actor responsible, and countries and sectors targeted. This information is a subset of the data available in McAfee <a href="https://www.mcafee.com/enterprise/en-us/lp/insights-preview.html">MVISION Insights</a>. Much can be learned from looking at historical attack data, but how can we piece all this information together to identify new relationships between threats and attacks? We have been collecting and processing data for many years but identifying patterns quickly and making sense of the complete dataset as a whole has proven to be a real challenge.</p>
+<p>In our recent efforts, we have embraced the analysis of threat intelligence using graphical representations. One key takeaway is that it is not just about mapping out intelligence about campaigns and threats into graphs; the strength lies in studying our datasets and applying graph algorithms to answer questions about the data.</p>
+<p>In this paper, we provide an extensive description of the dataset derived from the threat intelligence we collect. We establish the methodology applied to validate our dataset and build our graphical representations. We then showcase the results obtained from our research journey as defenders thinking in graphs instead of lists.</p>
+<p>The first section explains the kind of data we have at our disposal. The second section describes the goal of our research and the kind of questions we want to answer. Sections 3 and 4 establish the methodology used to process our dataset and to validate that we can actually do something useful with it by using graphs. The fifth section describes the process of building graphs, and Section 6 shows how we use these graphs to answer the questions laid out in Section 2. Section 7 introduces an additional research element to add more granularity to our experiment, and Section 8 shares the limitations of our research and potential ways to compensate for them. Sections 9 and 10 conclude this research with some reflections and proposed future work.</p>
+<h2><strong>Section 1. Dataset</strong></h2>
+<p>Our dataset consists of threat intelligence, either collected by or shared with our team, is piped into our internal <a href="https://www.misp-project.org/" target="_blank" rel="noopener noreferrer">MISP</a> instance and published to relevant stakeholders. This data concerns information about campaigns, crimeware or nation-state attacks that are currently going on in the world, from potential or reoccurring threat (groups). The data is split into multiple categories used to establish everything we know about the four basic questions of what, who, where, and how. For example, certain attacks on countries in the Middle East have been conducted by the group <a href="https://malpedia.caad.fkie.fraunhofer.de/actor/muddywater" target="_blank" rel="noopener noreferrer">MuddyWater</a> and have targeted multiple companies from the oil and gas and telecom industries, leveraging spear phishing campaigns. The dataset used for this research is a collection of the answers to these four basic questions about each event.</p>
+<h2><strong>Section 2. Research Goal </strong></h2>
+<p>The quantity of data we have makes it almost impossible to make sense in one pass. Information is scattered across hundreds of events, in a database that does not necessarily enable us to connect each piece of information we have in relevant patterns. The goal of this research is to create a methodology for us to quickly connect and visualize information, identify patterns in our data that could reveal trends in, for example, actor behaviour or MITRE technique usage. In this paper, we specifically focus on actor trends and MITRE technique usage.</p>
+<p>By providing such tooling, we can answer questions about frequency of actors or techniques, popularity of techniques across actors, and patterns of behaviour in technique usage among actors. These questions are laid out as such:</p>
+<h3><strong>Frequency</strong></h3>
+<ul>
+<li>Which techniques are observed most often?</li>
+<li>Which actors are the most active?</li>
+</ul>
+<h3><strong>Popularity</strong></h3>
+<ul>
+<li>Which techniques are the most common across actors?</li>
+</ul>
+<h3><strong>Patterns</strong></h3>
+<ul>
+<li>Can we identify groups of actors using the same techniques?</li>
+<li>Are actors using techniques in the same way?</li>
+</ul>
+<p>These questions are not exhaustive of everything that can be achieved using this methodology, but they reveal an example of what is possible.</p>
+<h2><strong>Section 3. Methodology</strong></h2>
+<p>As we are proposing a way to build graphs to make sense of the data we have, we first need to validate our dataset to make sure graphs will deliver something useful. For that, we need to look at expected density and connectivity of the graph. Should our dataset be too dense and overly connected, building graphs will not result in something that can be made sense of.</p>
+<p>After establishing that our dataset is <em>graphable</em>, we can focus on how exactly we will graph it. We need to establish what our nodes are and what defines our edges. In this case, we propose two representations: an event-centric view and actor-centric view, respectively taking events and actors as points of reference.</p>
+<p>Once we have built our graphs, we investigate different techniques and algorithms to answer the questions laid out in the previous section. This experiment provides us insights into our data, but also into what we are missing from our data that could give us even more information.</p>
+<p>The tooling used for this research is an internal tool referred to as Graph Playground that provides users with the possibility to build client-side undirected graphical visualizations in their browser, based on CSV or JSON files. This software also offers a toolbox with analysis techniques and algorithms to be used on the graphs.</p>
+<h2><strong>Section 4. Dataset Validation</strong></h2>
+<p>Before building proper graphical representations, we need to assess whether the dataset is a good fit. There are a few metrics that can indicate that the dataset is not necessarily fit for graphs, one of which being the average number of connections (edges) per node:</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118024" src="https://www.mcafee.com/wp-content/uploads/2021/03/formula-1.png" alt="" width="156" height="71"></p>
+<p>This average gives us an approximate indication of how many edges per node we can expect. Another useful metric is <a href="https://en.wikipedia.org/wiki/Dense_graph" target="_blank" rel="noopener noreferrer"><em>graph density</em></a>, defined as the number of edges divided by the total number of possible edges for an undirected simple graph. This is normally calculated using the following formula:</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118027" src="https://www.mcafee.com/wp-content/uploads/2021/03/formula-2.png" alt="" width="182" height="81"></p>
+<p>It is a simple equation, but it can already give great insights as to what the graph is going to look like. A graph with high density might be a super connected graph where every node relates to one another in some way. It can be great for visualisation but will not provide us with anything useful when it comes to identifying patterns or differentiating between the different components of the graph.</p>
+<h2><strong>Section 5. Building Graphs</strong></h2>
+<p>Based on the data at hand, one intuitive way to build graphs is using a threat event as a central node and connected nodes that represent MITRE techniques, threat actors, tools, countries, and sectors to that event node.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118030" src="https://www.mcafee.com/wp-content/uploads/2021/03/graph-representation-of-data.png" alt="" width="1211" height="625"></p>
+<p>Figure 1: Graph representation of the data</p>
+<p>Figure 1 depicts the initial graphical representation using each event and associated metadata registered in MISP. Relationships between event nodes and other nodes are defined as follows: techniques and tools are used in one event that is attributed to a specific actor and involves a threat or attack on certain countries and sectors.</p>
+<p>Based on the representation and our dataset, the number of nodes obtained is <em>|N| = 1,359</em> and the total number of edges is <em>|E| = 12,327</em>. In our case, because only event nodes are connected to other nodes, if we want to check for the average number of edges per node, we need to look specifically at event nodes. In the obtained graph <em>g</em>, this average is equal to:</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118033" src="https://www.mcafee.com/wp-content/uploads/2021/03/formula-3.png" alt="" width="269" height="74"></p>
+<p>To calculate the density, we also need to account for the fact that only event nodes have connections. The density of the obtained graph <em>g</em> is then equal to:</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118036" src="https://www.mcafee.com/wp-content/uploads/2021/03/formula-4.png" alt="" width="451" height="74"></p>
+<p>Density always results in a number between 0 and 1. With an average of 18 edges per event node and a graph density of 0.053, we can expect the resulting graph to be relatively sparse.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118039" src="https://www.mcafee.com/wp-content/uploads/2021/03/MISP-events.png" alt="" width="1379" height="731"></p>
+<p>Figure 2: Full representation of 705 MISP events</p>
+<p>The full graph obtained with this representation in Figure 2, against our predictions, looks much denser than expected. It has an obvious central cluster that is busy with nodes that are highly interconnected, consisting mostly of event and technique nodes. In Figure 3, we discard MITRE technique nodes, leaving event, country, sector, and tool nodes, to demonstrate where the low-density calculation comes from.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118042" src="https://www.mcafee.com/wp-content/uploads/2021/03/without-MITRE-technique-nodes.png" alt="" width="375" height="411"></p>
+<p>Figure 3: Representation without MITRE technique nodes</p>
+<p>Removing MITRE technique nodes results in a much less dense graph. This may be an indication that some event and technique nodes are highly interconnected, meaning there may be a lot of overlap between events and techniques used.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118048" src="https://www.mcafee.com/wp-content/uploads/2021/03/only-event-and-MITRE-technique-nodes.png" alt="" width="532" height="507"></p>
+<p>Figure 4: Representation with only event and MITRE technique nodes</p>
+<p>Figure 4 proves this statement by showing us a large cluster of interconnected event and technique nodes. There is a set of events that all appear to be using the same technique. It would be interesting to isolate this cluster and take note of exactly which techniques these are, but this research takes us down another road.</p>
+<p>Based on the data we have, which mostly consists of events relating to crimeware, we choose to disregard country and sector information in our graphical analyses. This is because these campaigns are most often sector and country-agnostic, based on historical observation. Therefore, we proceed without country and sector data. This allows us to perform some noise reduction, keeping events as points of reference.</p>
+<p>We can also take this a step further and collapse event nodes to switch the focus to actor nodes with regard to tools and MITRE techniques used. This results in two different representations derived from the original graph.</p>
+<h2><strong>Section 5.1 Event-centric View</strong></h2>
+<p>Removing country and sector nodes, we are left with event nodes connected to actor, technique, and tool nodes. Figure 5 illustrates this representation.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118051" src="https://www.mcafee.com/wp-content/uploads/2021/03/without-country-and-sector-nodes.png" alt="" width="797" height="465"></p>
+<p>Figure 5: Representation without country and sector nodes</p>
+<p>This resulting representation is an event-centric view, and it can help us answer specific questions about frequency of actors involved, techniques or tools used during recorded attacks and campaigns.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118054" src="https://www.mcafee.com/wp-content/uploads/2021/03/event-centric-view.png" alt="" width="1379" height="802"></p>
+<p>Figure 6: Event-centric view</p>
+<p>The graph in Figure 6 is very similar to the original one in Figure 2, but the noise that is not of real interest at this stage has been removed, so that we can really focus on events regarding actors, techniques, and tools.</p>
+<h2><strong>Section 5.2 Actor-centric View</strong></h2>
+<p>Another possible representation, because the data we have about countries and sectors is very sparse, is to center the graph around actor nodes, connected to techniques and tools.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118057" src="https://www.mcafee.com/wp-content/uploads/2021/03/collapsed-presentation.png" alt="" width="939" height="548"></p>
+<p>Figure 7: Collapsed presentation of actors, techniques, and tools</p>
+<p>Figure 7 establishes the relationship between the three remaining nodes: actor, technique, and tools. The resulting graph is displayed in Figure 8.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118060" src="https://www.mcafee.com/wp-content/uploads/2021/03/actor-centric-view.png" alt="" width="1141" height="1071"></p>
+<p>Figure 8: Actor-centric view</p>
+<p>These two ways to build graphs based on our data provide an event-centric view and an actor-centric view and can be used to answer different questions about the gathered intelligence.</p>
+<h2><strong>Section 6. Using the Graphs</strong></h2>
+<p>Based on the two generated views for our data, we demonstrate how certain algorithms and graph-related techniques can be used to answer the questions posed in Section 2. Each view provides insights on frequency, popularity, or pattern questions.</p>
+<h2><strong>Section 6.1 Frequency Analysis</strong></h2>
+<p><code>Which techniques are observed most often?</code></p>
+<p>To answer questions about the frequency of techniques used, we need to take the event-centric view, because we are directly addressing how often we have observed techniques being used. Therefore, we take this view and look at the degree of nodes in the graph. Nodes with a high degree are nodes with more connections. A MITRE technique node with a very high degree is a node that is connected to a high number of events.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118063" src="https://www.mcafee.com/wp-content/uploads/2021/03/degree-analysis.png" alt="" width="1379" height="883"></p>
+<p>Figure 9: Degree analysis on the event-centric view with a focus on techniques</p>
+<p>Figure 9 shows us the application of degree analysis on the event-centric view, revealing techniques like <strong>Spearphishing Attachment</strong> and <strong>Obfuscated Files or Information</strong> as the most often observed techniques.</p>
+<p><code>Which actors are the most active?</code></p>
+<p>The same degree analysis can be used on this view to identify which actors have most often been recorded.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118066" src="https://www.mcafee.com/wp-content/uploads/2021/03/degree-analysis-2.png" alt="" width="1379" height="893"></p>
+<p>Figure 10: Degree analysis on the event-centric view with a focus on actors</p>
+<p>Based on the results displayed in Figure 10, <strong>Sofacy</strong>, <strong>Lazarus Group</strong>, and <strong>COVELLITE</strong> are the most recorded actors across our data.</p>
+<h2><strong>Section 6.2 Popularity Analysis</strong></h2>
+<p><code>Which techniques are the most common across actors?</code></p>
+<p>To answer questions about popularity of techniques across actors, we need to look at the actor-centric view, because it will show us how techniques and actors relate to one another. While degree analysis would also work, we can make use of <a href="https://www.sciencedirect.com/topics/computer-science/betweenness-centrality" target="_blank" rel="noopener noreferrer">centrality algorithms</a> that measure how much control a certain node has over a network, or in other terms: how popular a certain node is.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118069" src="https://www.mcafee.com/wp-content/uploads/2021/03/centrality-algorithm.png" alt="" width="1379" height="939"></p>
+<p>Figure 11: Centrality algorithm used on the actor-centric view</p>
+<p>Running centrality algorithms on the graph shows us that <strong>Obfuscated Files or Information</strong> and <strong>User Execution</strong> are two of the most popular techniques observed across actors.</p>
+<h2><strong>6.3 Patterns Identification</strong></h2>
+<p><code>Can we identify groups of actors using the same techniques?</code></p>
+<p>The keyword here is groups of actors, which insinuates that we are looking for clusters. To identify groups of actors who use the same techniques, we can attempt to use clustering algorithms to isolate actors who <em>behave</em> the same way. We need to apply these algorithms on the actor-centric view. However, we also see that our actor-centric view in Figure 8 has quite a dense bundle of nodes, and this could make the building of clusters more difficult.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118072" src="https://www.mcafee.com/wp-content/uploads/2021/03/clustering-algorithm.png" alt="" width="1379" height="1015"></p>
+<p>Figure 12: Clustering algorithm used on the actor-centric view</p>
+<p><a href="https://www.nature.com/articles/s41598-019-41695-z" target="_blank" rel="noopener noreferrer">Louvain Clustering</a> is a community detection technique that builds clusters based on edge density; Figure 12 shows us the results of running this algorithm. We see that it was possible to build some clusters, with a clear distinction between the orange cluster and the bundle of nodes, but it is not possible to verify how accurate our clusters are, because of the density of the subgraph where all the nodes seem to be interconnected.</p>
+<p>We can draw two conclusions from this:</p>
+<ol>
+<li>A lot of actors use the same techniques.</li>
+<li>We need to introduce additional information if we want to dismember the dense bundle of nodes.</li>
+</ol>
+<p>This takes us to the last important question:</p>
+<p><code>Are actors using techniques in the same way?</code></p>
+<p>With the information currently at our disposal, we cannot really assess whether a technique was used in the same way. It would be ideal to specify how an actor used a certain technique and encode that into our graphs. In the next section, we introduce an additional element to hopefully provide more granularity so we can better differentiate actors.</p>
+<h2><strong>Section 7. Introducing Killchain Information</strong></h2>
+<p>To provide more granularity and hopefully answer the question about actors using techniques in the same way, we embed killchain step information into our graphs. A certain attack can be used for multiple killchain steps. We believe that adding killchain step information to specify where an attack is used can help us better differentiate between actors.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118075" src="https://www.mcafee.com/wp-content/uploads/2021/03/killchain-step-node.png" alt="" width="1082" height="639"></p>
+<p>Figure 13: Representation that introduces a killchain step node</p>
+<p>This is a slight modification that occurs on our actor-centric view. The resulting graph should provide us with more granularity with regards to how a technique, that is present at multiple steps, was really used.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118078" src="https://www.mcafee.com/wp-content/uploads/2021/03/killchain-information.png" alt="" width="602" height="422"></p>
+<p>Figure 14: Actor-centric view with killchain information</p>
+<p>The resulting graph displayed in Figure 14 is, for lack of a better word, disappointing. That is because killchain step information has not provided us with more granularity, which in turn is because of our dataset. Unfortunately, MISP does not let users specify when a technique is used in one specific step of the killchain, if that technique can occur in multiple steps. When recording an observed MITRE technique that can occur in multiple steps, all steps will be recorded with that technique.</p>
+<h2><strong>Section 8. Limitations</strong></h2>
+<p>MISP provides granularity in terms of MITRE sub-techniques, but there is no built-in differentiation on the killchain steps. It is not yet possible to specify exactly at which step a technique present in multiple steps is used. This removes a certain level of granularity that could be useful in the actor-centric view to differentiate even more between actors. If such differentiation existed, the actor-centric view could be collapsed into:</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-118081" src="https://www.mcafee.com/wp-content/uploads/2021/03/actors.png" alt="" width="376" height="55"></p>
+<p>Additionally, based on the data at hand, it is clear that actors tend to use the same techniques overall. The question of whether using MITRE techniques to differentiate between actors is actually useful then comes to mind. Perhaps it can be used to discard <em>some</em> noticeably different actors, but not most?</p>
+<p>Limitations of our research also lie in the tooling used. The Graph Playground is great for quick analyses, but more extensive manipulations and work would require a more malleable engine.</p>
+<p>Lastly, our research focused on MISP events, threat actors, and MITRE techniques. While most questions about frequency, popularity, and pattern recognition can be answered the same way for tools, and even country and sector, the list of what is achievable with graphs is definitely not exhaustive.</p>
+<h2><strong>Section 9. Conclusion</strong></h2>
+<p>Building graphs the <em>right</em> way helps us visualize our large dataset almost instantly, and it helps us make sense of the data we see. In our case, <em>right </em>means the way that is most relevant to our purpose. By having sensical and relevant representations, we can connect cyber threats, campaigns, and attacks to threat actors involved, MITRE techniques used, and more.</p>
+<p>Graphical representations are not just about piping all our data into one visualization. We need to think of how we should build our graphs to get the most out of them, while attempting to maintain satisfactory performance when scaling those graphs. Graphs with thousands of nodes often take long to render, depending on the visualization engine. The Graph Playground generates graphs from a file on the client-side, in the browser. This makes the generation incredibly fast.</p>
+<p>Certain aspects of our research require an event-centric view, while others may, for example, require an actor-centric view. We also need to assess whether building graphs is useful in the first place. Highly dense and connected data will result in graphs that cannot be used for anything particularly interesting for our analyses of threat intelligence.</p>
+<p>Our research has proven fruitful in the sense that much can be gained from translating our dataset to adequate representations. However, we lack a certain granularity-level that could help us differentiate between certain aspects of our data even more.</p>
+<p>To add to John Lambert’s quote, “Defenders think in lists. Attackers think in graphs. <em>And Threat Intelligence analysts build proper graphs and exhaustively use them.</em>”</p>
+<h2><strong>Section 10. Future Work</strong></h2>
+<p>As mentioned, we have encountered a granularity issue that is worth looking into for future research. It would be interesting to consider incorporating analysis results from EDR engines, to isolate where a specific MITRE ATT&amp;CK technique was used. This would provide much deeper insights and potentially even more data we can include in our visualizations. Should we succeed and process this information into our graphs, we would be able to better differentiate between actors that otherwise seem to behave the same.</p>
+<p>We can also shift our perspective and include country and sector information but, for that, we need to exclude all crimeware-related events that are sector or country-agnostic and include only campaigns that have specific targets. Only then will such representation be useful for further analysis.</p>
+<p>Another point worth mentioning for future work would be to consider incorporating additional resources. The <a href="https://www.intezer.com/ost-map/" target="_blank" rel="noopener noreferrer">Intezer OST Map</a>, which is open source, provides insights on tools used by threat actors for well-known campaigns. It would be interesting to merge the Intezer dataset with our own and experiment with our graph representations based on this new dataset.</p>
+<p>The post <a rel="nofollow" href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/mcafee-atr-thinks-in-graphs/">McAfee ATR Thinks in Graphs</a> appeared first on <a rel="nofollow" href="https://www.mcafee.com/blogs">McAfee Blogs</a>.</p>
+</article>
+    <nav class="article-pagination shell" aria-label="More articles"><a href="../attention-android-users-this-free-vpn-app-leaked-the-data-of-21-million-users/"><span>Previous</span><strong>Attention Android Users: This Free VPN App Leaked the Data of 21 Million Users</strong></a><a class="next" href="../how-a-group-of-mcafee-team-members-helped-change-the-lives-of-critically-ill-children/"><span>Next</span><strong>How a Group of McAfee Team Members Helped Change the Lives of Critically Ill Children</strong></a></nav>
+    <section class="article-cta"><div class="shell"><span class="kicker">Continue exploring</span><h2>More signal. Less noise.</h2><a class="button button-primary" href="../#latest">Browse all research →</a></div></section>
+  </main>
+  <footer><div class="shell footer-bottom"><span>© 2026 HacksRelease. Discover Cybersecurity.</span><span><a href="../">Home</a><a href="../sitemap.xml">Sitemap</a></span></div></footer>
+</body></html>

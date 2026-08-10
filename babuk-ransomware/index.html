@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Executive Summary Babuk ransomware is a new ransomware threat discovered in 2021 that has impacted">
+  <meta name="author" content="HacksRelease">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Babuk Ransomware">
+  <meta property="og:description" content="Executive Summary Babuk ransomware is a new ransomware threat discovered in 2021 that has impacted">
+  <meta property="og:url" content="https://hacksrelease.com/babuk-ransomware/">
+  
+  <link rel="canonical" href="https://hacksrelease.com/babuk-ransomware/">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script defer src="../article.js"></script>
+  <title>Babuk Ransomware — HacksRelease</title>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article">Skip to article</a>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <header class="site-header article-header"><div class="shell nav-wrap">
+    <a class="brand" href="../" aria-label="HacksRelease home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>HACKS<span>RELEASE</span></span></a>
+    <nav class="nav" id="primaryNav" aria-label="Primary navigation"><a href="../#latest">Latest</a><a href="../?category=cyber-security#latest">Cyber Security</a><a href="../?category=hacking-news#latest">Hacking News</a><a href="../#newsletter">Briefing</a></nav>
+    <div class="nav-actions"><button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8a8.5 8.5 0 1 0 11.3 11.3Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span></button></div>
+  </div></header>
+  <main id="article">
+    <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>Babuk Ransomware</h1><p class="article-deck">Executive Summary Babuk ransomware is a new ransomware threat discovered in 2021 that has impacted</p><div class="article-byline"><strong>HacksRelease</strong><span>Feb 24, 2021</span><span id="readTime"></span></div></header>
+    
+    <article class="article-content shell"><div><img loading="lazy" decoding="async" width="300" height="169" src="https://www.mcafee.com/wp-content/uploads/2021/02/Ransomware_TW-300x169.png" class="attachment-medium size-medium wp-post-image" alt=""></div>
+<h2>Executive Summary</h2>
+<p>Babuk ransomware is a new ransomware threat discovered in 2021 that has impacted at least five big enterprises, with one already paying the criminals $85,000 after negotiations. As with other variants, this ransomware is deployed in the network of enterprises that the criminals carefully target and compromise. Using <a href="https://www.mcafee.com/enterprise/en-us/lp/insights-preview.html" target="_blank" rel="noopener noreferrer">MVISION Insights</a>, McAfee was able to plot the telemetry of targets, revealing that the group is currently targeting the transportation, healthcare, plastic, electronics, and agricultural sectors across multiple geographies.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-117571" src="https://www.mcafee.com/wp-content/uploads/2021/02/infection-map.png" alt="" width="811" height="428"></p>
+<p>Figure 1. Infection map (source: MVISION Insights)</p>
+<h2>Coverage and Protection Advice</h2>
+<p>McAfee’s EPP solution covers Babuk ransomware with an array of prevention and detection techniques.</p>
+<p>ENS ATP provides behavioral content focusing on proactively detecting the threat while also delivering known IoCs for both online and offline detections. For DAT based detections, the family will be reported as <em>Ransom-Babuk!&lt;hash&gt;</em>. ENS ATP adds 2 additional layers of protection thanks to JTI rules that provide attack surface reduction for generic ransomware behaviors and RealProtect (static and dynamic) with ML models targeting ransomware threats.</p>
+<p>Updates on indicators are pushed through GTI, and customers of Insights will find a threat-profile on this ransomware family that is updated when new and relevant information becomes available.</p>
+<p>Initially, in our research the entry vector and the complete tactics, techniques and procedures (TTPs) used by the criminals behind Babuk remained unclear.</p>
+<p>However, when its affiliate recruitment advertisement came online, and given the specific underground meeting place where Babuk posts, defenders can expect similar TTPs with Babuk as with other Ransomware-as-a-Service families.</p>
+<p>In its recruitment posting Babuk specifically asks for individuals with pentest skills, so defenders should be on the lookout for traces and behaviors that correlate to open source penetration testing tools like winPEAS, Bloodhound and SharpHound, or hacking frameworks such as CobaltStrike, Metasploit, Empire or Covenant. Also be on the lookout for abnormal behavior of non-malicious tools that have a dual use, such as those that can be used for things like enumeration and execution, (e.g., ADfind, PSExec, PowerShell, etc.) We advise everyone to read our blogs on evidence indicators for a targeted ransomware attack (<a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/csi-evidence-indicators-for-targeted-ransomware-attacks/">Part1</a>, <a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/csi-evidence-indicators-for-targeted-ransomware-attacks-part-ii/">Part2</a>).</p>
+<p>Looking at other similar Ransomware-as-a-Service families we have seen that certain entry vectors are quite common amongst ransomware criminals:</p>
+<ul>
+<li>E-mail Spearphishing (T1566.001). Often used to directly engage and/or gain an initial foothold, the initial phishing email can also be linked to a different malware strain, which acts as a loader and entry point for the ransomware gangs to continue completely compromising a victim’s network. We have observed this in the past with Trickbot and Ryuk, Emotet and Prolock, etc.</li>
+<li>Exploit Public-Facing Application (T1190) is another common entry vector; cyber criminals are avid consumers of security news and are always on the lookout for a good exploit. We therefore encourage organizations to be fast and diligent when it comes to applying patches. There are numerous examples in the past where vulnerabilities concerning remote access software, webservers, network edge equipment and firewalls have been used as an entry point.</li>
+<li>Using valid accounts (T1078) is and has been a proven method for cybercriminals to gain a foothold. After all, why break the door if you have the keys? Weakly protected Remote Desktop Protocol (RDP) access is a prime example of this entry method. For the best tips on RDP security, we would like to highlight our <a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/rdp-security-explained/">blog</a> explaining RDP security.</li>
+<li>Valid accounts can also be obtained via commodity malware such as infostealers, that are designed to steal credentials from a victim’s computer. Infostealer logs containing thousands of credentials are purchased by ransomware criminals to search for VPN and corporate logins. As an organization, robust credential management and multi-factor authentication on user accounts is an absolute must have.</li>
+</ul>
+<p>When it comes to the actual ransomware binary, we strongly advise updating and upgrading your endpoint protection, as well as enabling options like tamper protection and rollback. Please read our <a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/ens-10-7-rolls-back-the-curtain-on-ransomware/?hilite=%27roll%27%2C%27back%27">blog</a> on how to best configure ENS 10.7 to protect against ransomware for more details.</p>
+<h2>Summary of the Threat</h2>
+<ul>
+<li>Babuk ransomware is a new ransomware family originally detected at the beginning of 2021.</li>
+<li>Its operators adopted the same operating methods as other ransomware families and leaked the stolen data on a public website: hxxp://gtmx56k4hutn3ikv.onion/.</li>
+<li>Babuk’s codebase and artefacts are highly similar to Vasa Locker’s.</li>
+<li>Babuk advertises on both English-speaking and Russian-speaking forums, where it seems the former is used for announcements and the latter is focused on affiliate recruitment and ransomware updates.</li>
+<li>The individuals behind Babuk ransomware have explicitly expressed themselves negatively against the BlackLivesMatter (BLM) and LGBT communities.</li>
+<li>At least 5 companies have been breached as of January 15, 2021.</li>
+<li>The ransomware supports command line operation and embeds three different built-in commands used to spread itself and encrypt network resources.</li>
+<li>It checks the services and processes running so it can kill a predefined list and avoid detection.</li>
+<li>There are no local language checks, in contrast to other ransomware gangs that normally spare devices in certain countries.</li>
+<li>The most recent variant has been spotted packed.</li>
+</ul>
+<p>Learn more about the inner working of Babuk, underground forum activity, Yara Rules, Indicators of Compromise &amp; Mitre ATT&amp;CK techniques used by reading our <a href="https://www.mcafee.com/enterprise/en-us/assets/reports/rp-babuk-ransomware.pdf">detailed technical analysis</a>. https://www.mcafee.com/enterprise/en-us/assets/reports/rp-babuk-ransomware.pdf<span><br /></span></p>
+<p> </p>
+<div class="blog-promo-blade one">
+<div class="thumbnail"><a href="https://www.mcafee.com/enterprise/en-us/assets/reports/rp-babuk-ransomware.pdf" target="_blank" rel="noopener noreferrer"><img decoding="async" src="https://www.mcafee.com/wp-content/uploads/2021/02/infection-map.png" alt=""></a></div>
+<div class="copy">
+<h3><a href="https://www.mcafee.com/enterprise/en-us/assets/reports/rp-babuk-ransomware.pdf" target="_blank" rel="noopener noreferrer">Babuk Ransomware<br /></a></h3>
+<p>Learn more about the inner working of Babuk, underground forum activity, Yara Rules, Indicators of Compromise &amp; Mitre ATT&amp;CK techniques used.<br /><a class="btn red" href="https://www.mcafee.com/enterprise/en-us/assets/reports/rp-babuk-ransomware.pdf" target="_blank" rel="noopener noreferrer">View Now</a></p>
+</div>
+</div>
+<p> </p>
+<p>The post <a rel="nofollow" href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/babuk-ransomware/">Babuk Ransomware</a> appeared first on <a rel="nofollow" href="https://www.mcafee.com/blogs">McAfee Blogs</a>.</p>
+</article>
+    <nav class="article-pagination shell" aria-label="More articles"><a href="../beyond-clubhouse-vulnerable-agora-sdks-still-in-widespread-use/"><span>Previous</span><strong>Beyond Clubhouse: Vulnerable Agora SDKs Still in Widespread Use</strong></a><a class="next" href="../soc-health-check-prescribing-xdr-for-enterprises%e2%80%af/"><span>Next</span><strong>SOC Health Check: Prescribing XDR for Enterprises </strong></a></nav>
+    <section class="article-cta"><div class="shell"><span class="kicker">Continue exploring</span><h2>More signal. Less noise.</h2><a class="button button-primary" href="../#latest">Browse all research →</a></div></section>
+  </main>
+  <footer><div class="shell footer-bottom"><span>© 2026 HacksRelease. Discover Cybersecurity.</span><span><a href="../">Home</a><a href="../sitemap.xml">Sitemap</a></span></div></footer>
+</body></html>
