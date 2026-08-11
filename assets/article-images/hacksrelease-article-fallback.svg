@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">HacksRelease cybersecurity article</title>
+  <desc id="desc">A dark cybersecurity-themed illustration with a shield and circuit pattern.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07121f"/>
+      <stop offset="0.55" stop-color="#0b2030"/>
+      <stop offset="1" stop-color="#061018"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#20d6c7" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#20d6c7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#75e8df" stroke-opacity=".07"/>
+      <circle cx="0" cy="0" r="2" fill="#75e8df" fill-opacity=".22"/>
+    </pattern>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <g stroke="#2ee7d6" stroke-width="3" fill="none" opacity=".34">
+    <path d="M0 150h210l58 58h110M1200 116H990l-42 42H842"/>
+    <path d="M0 528h244l46-46h90M1200 556H978l-52-52H826"/>
+    <circle cx="380" cy="208" r="6" fill="#2ee7d6"/>
+    <circle cx="826" cy="504" r="6" fill="#2ee7d6"/>
+  </g>
+  <ellipse cx="600" cy="325" rx="170" ry="148" fill="#20d6c7" opacity=".13" filter="url(#shadow)"/>
+  <path d="M600 151c66 42 126 53 173 57v118c0 101-66 164-173 205-107-41-173-104-173-205V208c47-4 107-15 173-57Z" fill="#0a1d29" stroke="#53eadf" stroke-width="8"/>
+  <path d="m523 335 49 49 108-112" fill="none" stroke="#53eadf" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="601" text-anchor="middle" fill="#f1ffff" font-family="Segoe UI,Arial,sans-serif" font-size="38" font-weight="700" letter-spacing="5">HACKSRELEASE</text>
+  <text x="600" y="637" text-anchor="middle" fill="#80a8b2" font-family="Segoe UI,Arial,sans-serif" font-size="18" letter-spacing="4">CYBERSECURITY INTELLIGENCE</text>
+</svg>

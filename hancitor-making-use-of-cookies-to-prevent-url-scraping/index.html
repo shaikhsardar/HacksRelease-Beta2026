@@ -27,19 +27,19 @@
   <main id="article">
     <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>Hancitor Making Use of Cookies to Prevent URL Scraping</h1><p class="article-deck">This blog was written by Vallabh Chole &amp; Oliver Devane Over the years, the cybersecurity</p><div class="article-byline"><strong>HacksRelease</strong><span>Jul 08, 2021</span><span id="readTime"></span></div></header>
     
-    <article class="article-content shell"><div><img decoding="async" width="300" height="147" src="https://www.mcafee.com/wp-content/uploads/2021/06/AdobeStock_349881038_614x300-1-300x147.jpg" class="attachment-medium size-medium wp-post-image" alt="Consejos para protegerte de quienes intentan hackear tus correos electrónicos" loading="lazy"></div>
+    <article class="article-content shell"><div><img decoding="async" src="../assets/article-images/1947fa42987b5ab41dd3.jpg" class="attachment-medium size-medium wp-post-image localized-article-image" alt="Consejos para protegerte de quienes intentan hackear tus correos electrónicos" loading="lazy"></div>
 <p><em>This blog was written by Vallabh Chole &amp; Oliver Devane</em></p>
 <p>Over the years, the cybersecurity industry has seen many threats get taken down, such as the <a href="https://www.europol.europa.eu/newsroom/news/world%E2%80%99s-most-dangerous-malware-emotet-disrupted-through-global-action" target="_blank" rel="noopener">Emotet takedown in January 2021</a>. It doesn’t usually take long for another threat to attempt to fill the gap left by the takedown. Hancitor is one such threat.</p>
 <p>Like Emotet, Hancitor can send Malspams to spread itself and infect as many users as possible. Hancitor’s main purpose is to distribute other malware such as FickerStealer, Pony, CobaltStrike, Cuba Ransomware and Zeppelin Ransomware. The dropped Cobalt Strike beacons can then be used to move laterally around the infected environment and also execute other malware such as ransomware.</p>
 <p>This blog will focus on a new technique used by Hancitor created to prevent crawlers from accessing malicious documents used to download and execute the Hancitor payload.</p>
 <p>The infection flow of Hancitor is shown below:</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-large wp-image-124642" src="https://www.mcafee.com/wp-content/uploads/2021/07/1-1-1024x455.png" alt="" width="1024" height="455"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-large wp-image-124642 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>A victim will receive an email with a fake DocuSign template to entice them to click a link. This link leads him to feedproxy.google.com, a service that works similar to an RSS Feed and enables site owners to publish site updates to its users.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124645" src="https://www.mcafee.com/wp-content/uploads/2021/07/2-1.png" alt="" width="568" height="310"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124645 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>When accessing the link, the victim is redirected to the malicious site. The site will check the User-Agent of the browser and if it is a non-Windows User-Agent the victim will be redirected to google.com.</p>
 <p>If the victim is on a windows machine, the malicious site will create a cookie using JavaScript and then reload the site.</p>
 <p>The code to create the cookie is shown below:</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124651" src="https://www.mcafee.com/wp-content/uploads/2021/07/3-1.png" alt="" width="936" height="606"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124651 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>The above code will write the Timezone to value ‘n’ and the time offset to UTC in value ‘d’ and set it into cookie header for an HTTP GET Request.</p>
 <p>For example, if this code is executed on a machine with timezone set as BST the values would be:</p>
 <p>d = 60</p>
@@ -47,9 +47,9 @@
 <p>These values may be used to prevent further malicious activity or deploy a different payload depending on geo location.</p>
 <p>Upon reloading, the site will check if the cookie is present and if it is, it will present them with the malicious document.</p>
 <p>A WireShark capture of the malicious document which includes the cookie values is shown below:</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124654" src="https://www.mcafee.com/wp-content/uploads/2021/07/4.png" alt="" width="608" height="768"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124654 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>The document will prompt them to enable macros and, when enabled, it will download the Hancitor DLL and then load it with Rundll32.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124657" src="https://www.mcafee.com/wp-content/uploads/2021/07/5-1.png" alt="" width="624" height="432"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124657 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>Hancitor will then communicate with its C&amp;C and deploy further payloads. If running on a Windows domain, it will download and deploy a Cobalt Strike beacon.</p>
 <p>Hancitor will also deploy SendSafe which is a spam module, and this will be used to send out malicious spam emails to infect more victims.</p>
 <h2>Conclusion</h2>

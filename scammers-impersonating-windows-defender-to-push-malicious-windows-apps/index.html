@@ -27,7 +27,7 @@
   <main id="article">
     <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>Scammers Impersonating Windows Defender to Push Malicious Windows Apps</h1><p class="article-deck">Summary points: Scammers are increasingly using Windows Push Notifications to impersonate legitimate alerts Recent campaigns</p><div class="article-byline"><strong>HacksRelease</strong><span>May 17, 2021</span><span id="readTime"></span></div></header>
     
-    <article class="article-content shell"><div><img loading="lazy" decoding="async" width="300" height="200" src="https://www.mcafee.com/wp-content/uploads/2019/05/shutterstock_420604006_20181026-300x200.jpg" class="attachment-medium size-medium wp-post-image" alt=""></div>
+    <article class="article-content shell"><div><img loading="lazy" decoding="async" src="../assets/article-images/hacksrelease-article-fallback.svg" class="attachment-medium size-medium wp-post-image localized-article-image" alt=""></div>
 <h2><strong>Summary points:</strong></h2>
 <ul>
 <li>Scammers are increasingly using Windows Push Notifications to impersonate legitimate alerts</li>
@@ -35,13 +35,13 @@
 <li>Victims end up allowing the installation of a malicious Windows Application that targets user and system information</li>
 </ul>
 <p>Browser push notifications can highly resemble Windows system notifications.  As <a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/how-to-stop-the-popups/" target="_blank" rel="noopener noreferrer">recently discussed</a>, scammers are abusing push notifications to trick users into taking action.  This recent example demonstrates the social engineering tactics used to trick users into installing a fake Windows Defender update.  A toaster popup in the tray informs the user of a Windows Defender Update.</p>
-<p><img loading="lazy" decoding="async" class="alignnone wp-image-122134 size-full" src="https://www.mcafee.com/wp-content/uploads/2021/05/1-1.gif" alt="" width="364" height="330"></p>
+<p><img loading="lazy" decoding="async" class="alignnone wp-image-122134 size-full localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>Clicking the message takes the user to a fake update website.</p>
-<p><img loading="lazy" decoding="async" class="alignnone size-large wp-image-122137" src="https://www.mcafee.com/wp-content/uploads/2021/05/2-1-1024x789.gif" alt="" width="1024" height="789"></p>
+<p><img loading="lazy" decoding="async" class="alignnone size-large wp-image-122137 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>The site serves a signed ms-appinstaller (MSIX) package.  When downloaded and run, the user is prompted to install a supposed Defender Update from “Publisher: Microsoft”</p>
-<p><img loading="lazy" decoding="async" class="alignnone size-full wp-image-122140" src="https://www.mcafee.com/wp-content/uploads/2021/05/3-1.gif" alt="" width="652" height="422"></p>
+<p><img loading="lazy" decoding="async" class="alignnone size-full wp-image-122140 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>After installation, the “Defender Update” App appears in the start menu like other Windows Apps.</p>
-<p><img loading="lazy" decoding="async" class="alignnone size-full wp-image-122143" src="https://www.mcafee.com/wp-content/uploads/2021/05/5-1.gif" alt="" width="648" height="680"></p>
+<p><img loading="lazy" decoding="async" class="alignnone size-full wp-image-122143 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>The shortcut points to the installed malware: C:Program FilesWindowsApps245d1cf3-25fc-4ce1-9a58-7cd13f94923a_1.0.0.0_neutral__7afzw0tp1da5ebloomEversible.exe, which is a data stealing trojan, targeting various applications and information:</p>
 <ul>
 <li>System information (Process list, Drive details, Serial number, RAM, Graphics card details)</li>

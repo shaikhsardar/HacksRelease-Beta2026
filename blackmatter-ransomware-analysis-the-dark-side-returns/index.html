@@ -27,7 +27,7 @@
   <main id="article">
     <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>BlackMatter Ransomware Analysis; The Dark Side Returns</h1><p class="article-deck">BlackMatter is a new ransomware threat discovered at the end of July 2021. This malware</p><div class="article-byline"><strong>HacksRelease</strong><span>Sep 22, 2021</span><span id="readTime"></span></div></header>
     
-    <article class="article-content shell"><div><img decoding="async" width="300" height="200" src="https://www.mcafee.com/wp-content/uploads/2021/09/iStock-1204181887-300x200.jpg" class="attachment-medium size-medium wp-post-image" alt="" loading="lazy"></div>
+    <article class="article-content shell"><div><img decoding="async" src="../assets/article-images/45c2ff3ace5037173a3f.jpg" class="attachment-medium size-medium wp-post-image localized-article-image" alt="" loading="lazy"></div>
 <p>BlackMatter is a new ransomware threat discovered at the end of July 2021.</p>
 <p>This malware started with a strong group of attacks and some advertising from its developers that claims they take the best parts of other malware, such as <a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/gandcrab-ransomware-puts-the-pinch-on-victims/" target="_blank" rel="noopener">GandCrab</a>, <a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/tales-from-the-trenches-a-lockbit-ransomware-story" target="_blank" rel="noopener">LockBit</a> and <a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/darkside-ransomware-victims-sold-short/" target="_blank" rel="noopener">DarkSide</a>, despite also saying they are a new group of developers. We at McAfee Enterprise Advanced Threat Research (ATR), have serious doubts about this last statement as analysis shows the malware has a great deal in common with DarkSide, the malware associated with the Colonial Pipeline attack which caught the attention of the US government and law enforcement agencies around the world.</p>
 <p>The main goal of BlackMatter is to encrypt files in the infected computer and demand a ransom for decrypting them. As with previous ransomware, the operators steal files and private information from compromised servers and request an additional ransom to not publish on the internet.</p>
@@ -39,44 +39,44 @@
 <p>BlackMatter is typically seen as an EXE program and, in special cases, as a DLL (Dynamic Library) for Windows. Linux machines can be affected with special versions of it too but in this report, we will only be covering the Windows version.</p>
 <p>This report will focus on version 1.2 of BlackMatter while also noting the important changes in the current version, 2.0.</p>
 <p>BlackMatter is programmed in C++ and has a size of 67Kb.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129550" src="https://www.mcafee.com/wp-content/uploads/2021/09/malware.png" alt="" width="480" height="227"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129550 localized-article-image" src="../assets/article-images/a6e2fd7f6a4b1b5322de.jpg" alt=""></p>
 <p><em>FIGURE 1. Information about the malware</em></p>
 <p>The compile date of this sample is the 23rd of July 2021. While these dates can be altered, we think it is correct; version 1.9 has a compile time of 12 August 2021 and the latest version, 2.0, has a date four days later, on the 16th of August 2021. Is clear that the malware developers are actively improving the code and making detection and analysis harder.</p>
 <p>The first action performed by BlackMatter is preparation of some modules that will be needed later to get the required functions of Windows.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter wp-image-129553" src="https://www.mcafee.com/wp-content/uploads/2021/09/searching-for-functions.png" alt="" width="656" height="358"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter wp-image-129553 localized-article-image" src="../assets/article-images/ab7651f462ee736f082c.png" alt=""></p>
 <p><em>FIGURE 2. BlackMatter searching for functions</em></p>
 <p>BlackMatter uses some tricks to try and make analysis harder and avoid debuggers. Instead of searching for module names it will check for hashes precalculated with a ROT13 algorithm. The modules needed are “kernel32.dll” and “ntdll.dll”. Both modules will try to get functions to reserve memory in the process heap. The APIs are searched using a combination of the PEB (Process Environment Block) of the module and the EAT (Export Table Address) and enumerating all function names. With these names it will calculate the custom hash and check against the target hashes.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter wp-image-129556" src="https://www.mcafee.com/wp-content/uploads/2021/09/detecting-a-debugger.png" alt="" width="737" height="373"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter wp-image-129556 localized-article-image" src="../assets/article-images/4c1bcffeb5d95e215b1c.png" alt=""></p>
 <p><em>FIGURE 3. BlackMatter detecting a debugger</em></p>
 <p>At this point BlackMatter will make a special code to detect debuggers, checking the last 2 “DWORDS” after the memory is reserved, searching for the bytes “0xABABABAB”. These bytes always exist when a process reserves memory in the heap and, if the heap has one special flag (that by default is set when a process is in a debugger), the malware will avoid saving the pointer to the memory reserved so, in this case, the variables will keep a null pointer.</p>
 <p>In Windows operating systems the memory has different conditions based on whether a program is running in normal mode (as usual) or in debugging mode (a mode used by programmers, for example). In this case, when the memory is reserved to keep information, if it is in debugging mode, Windows will mark the end of this memory with a special value, “0xABABABAB”. BlackMatter checks for this value and, if found, the debugger is detected. To avoid having it run normally it will destroy the function address that it gets before, meaning it will crash, thus avoiding the execution.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter wp-image-129559" src="https://www.mcafee.com/wp-content/uploads/2021/09/preparing-protection-stub-function.png" alt="" width="580" height="116"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter wp-image-129559 localized-article-image" src="../assets/article-images/bbb646f77963f77b3b63.jpg" alt=""></p>
 <p><em>FIGURE 4. Preparing the protection stub function</em></p>
 <p>After this check it will create a special stub in the reserved memory which is very simple but effective in making analysis harder as the stub will need to be executed to see which function is called and executed.</p>
 <p>This procedure will be done with all functions that will be needed; the hashes are saved hardcoded in the middle of the “.text” section in little structs as data. The end of each struct will be recognized by a check against the “0xCCCCCCCC” value.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129562" src="https://www.mcafee.com/wp-content/uploads/2021/09/hashes.png" alt="" width="581" height="131"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129562 localized-article-image" src="../assets/article-images/3bc34a098b2f6eaa0bdf.png" alt=""></p>
 <p><em>FIGURE 5. Hashes of the functions needed</em></p>
 <p>This behavior highlights that the BlackMatter developers know some tricks to make analysis harder, though it is simple to defeat both by patching the binary.</p>
 <p>After this, the ransomware will use another trick to avoid the use of debuggers. BlackMatter will call the function “ZwSetInformationThread” with the class argument of 0x11 which will hide the calling thread from the debuggers.</p>
 <p>If the malware executes it correctly and a debugger is attached, the debugging session will finish immediately. This code is executed later in the threads that will be used to encrypt files.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter wp-image-129565 size-full" src="https://www.mcafee.com/wp-content/uploads/2021/09/detecting-debugger.png" alt="" width="575" height="187"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter wp-image-129565 size-full localized-article-image" src="../assets/article-images/91e1213132fc61437628.png" alt=""></p>
 <p><em>FIGURE 6. Another way to detect a debugger</em></p>
 <p>The next action is to check if the user that launched the process belongs to the local group of Administrators in the machine using the function “SHTestTokenMembership”. In the case that the user belongs to the administrator group the code will continue normally but in other cases it will get the operating system version using the PEB (to avoid using API functions that can alter the version) and, if it is available, will open the process and check the token to see if that belongs to the Administrators group.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129568" src="https://www.mcafee.com/wp-content/uploads/2021/09/checking-admin-rights.png" alt="" width="581" height="96"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129568 localized-article-image" src="../assets/article-images/3db2aa586f2536bcd2fa.jpg" alt=""></p>
 <p><em>FIGURE 7. BlackMatter checking if it has administrator rights</em></p>
 <p>In the case that the user does not belong to the Administrator group the process token will use a clever trick to escalate privileges.</p>
 <p>The first action is to prepare the string “dllhost.exe” and enumerate all modules loaded. For each module it will check one field in the initial structure that all executables have that keeps the base memory address where it will be loaded (for example, kernel32.dll in 0x7fff0000) and will compare with its own base address. If it is equal, it will change its name in the PEB fields and the path and arguments path to “dllhost.exe” (in the case of the path and argument path to the SYSTEM32 folder, where the legitimate “dllhost.exe” exists). This trick is used to try and mislead the user. For each module found it will check the base address of the module with its own base address and, at that moment, will change the name of the module loaded, the path, and arguments to mislead the user.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129571" src="https://www.mcafee.com/wp-content/uploads/2021/09/dllhost.png" alt="" width="480" height="172"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129571 localized-article-image" src="../assets/article-images/853072ad4ade5cb2bf31.jpg" alt=""></p>
 <p><em>FIGURE 8. Decryption of the string “dllhost.exe”</em></p>
 <p>The process name will be “dllhost.exe” and the path will be the system directory of the victim machine. This trick, besides not changing the name of the process in the TaskManager, can make a debugger “think” that another binary is loaded and remove all breakpoints (depending on the debugger used).</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129574" src="https://www.mcafee.com/wp-content/uploads/2021/09/changing-PEB.png" alt="" width="389" height="305"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129574 localized-article-image" src="../assets/article-images/f9392bad083df9116a99.png" alt=""></p>
 <p><em>FIGURE 9. Changing the name and path in the PEB</em></p>
 <p>The second action is to use one exploit using COM (Component Object Model) objects to try to elevate privileges before finishing its own instance using the “Terminate Process” function.</p>
 <p>For detection, the module uses an undocumented function from NTDLL.DLL, “LoadedModulesLdrCallback” that lets the programmer set a function as a callback where it can get the arguments and check the PEB. In this callback the malware will set the new Unicode strings using “RtlInitUnicodeString”; the strings are the path to “dllhost.exe” in the system folder and “dllhost.exe” as the image name.</p>
 <p>The exploit used to bypass the UAC (User Access Control), which is public, uses the COM interface of CMSTPLUA and the COM Elevation Moniker.</p>
 <p>In the case that it has administrator rights or uses the exploit with success, it will continue making the new extension that will be used with the encrypted files. For this task it will read the registry key of “Machine Guid” in the cryptographic key (HKEY LOCAL MACHINE).</p>
 <p>This entry and value exist in all versions of Windows and is unique for the machine; with this value it will make a custom hash and get the final string of nine characters.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter wp-image-129577 size-full" src="https://www.mcafee.com/wp-content/uploads/2021/09/creating-new-extension.png" alt="" width="612" height="77"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter wp-image-129577 size-full localized-article-image" src="../assets/article-images/9a18585233736950d45a.jpg" alt=""></p>
 <p><em>FIGURE 10. Creating the new extension for the encrypted files</em></p>
 <p>Next, the malware will create the ransom note name and calculate the integrity hash of it. The ransom note text is stored encrypted in the malware data. Usually the ransom note name is “%s.README.txt”, where the wildcard is filled with the new extension generated previously.</p>
 <p>The next step is to get privileges that will be needed later; BlackMatter tries to get many privileges:</p>
@@ -100,23 +100,23 @@
 </tbody>
 </table>
 <p> </p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129580" src="https://www.mcafee.com/wp-content/uploads/2021/09/setting-special-privileges.png" alt="" width="581" height="390"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129580 localized-article-image" src="../assets/article-images/580d29a38e81c303e0da.png" alt=""></p>
 <p><em>FIGURE 11. Setting special privileges</em></p>
 <p>After getting the privileges it will check if it has SYSTEM privileges, checking the token of its own process. If it is SYSTEM, it will get the appropriate user for logon with the function “WTSQueryUserToken”. This function only can be used if the caller has “SeTcbPrivilege” that, by default, only SYSTEM has.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129586" src="https://www.mcafee.com/wp-content/uploads/2021/09/user-token.png" alt="" width="480" height="203"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129586 localized-article-image" src="../assets/article-images/c1424b3ff2d32b3e608e.jpg" alt=""></p>
 <p><em>FIGURE 12. Obtaining the token of the logged on user</em></p>
 <p>After getting the token of the logged on user the malware will open the Windows station and desktop.</p>
 <p>In the case that it does not have SYSTEM permissions it will enumerate all processes in the system and try to duplicate the token from “explorer.exe” (the name is checked using a hardcoded hash), if it has rights it will continue normally, otherwise it will check again if the token that was duplicated has administrator rights.</p>
 <p>In this case it will continue normally but in other cases it will check the operating system version and the CPU (Central Processing Unit) mode (32- or 64- bits). This check is done using the function “ZwQueryInformationProcess” with the class 0x1A (ProcessWow64Information).</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129583" src="https://www.mcafee.com/wp-content/uploads/2021/09/OS-check.png" alt="" width="480" height="236"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129583 localized-article-image" src="../assets/article-images/79477f85fa5d7318db25.png" alt=""></p>
 <p><em>FIGURE 13. Checking if the operating system is 32- or 64-bits</em></p>
 <p>In the case that the system is 32-bits it will decrypt one little shellcode that will inject in one process that will enumerate using the typical “CreateRemoteThread” function. This shellcode will be used to get the token of the process and elevate privileges.</p>
 <p>In the case that the system is 64-bits it will decrypt two different shellcodes and will execute the first one that gets the second shellcode as an argument.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129589" src="https://www.mcafee.com/wp-content/uploads/2021/09/preparing-shellcodes.png" alt="" width="480" height="345"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129589 localized-article-image" src="../assets/article-images/f1c44172032132d92de0.png" alt=""></p>
 <p><em>FIGURE 14. BlackMatter preparing shellcodes to steal system token</em></p>
 <p>These shellcodes will allow BlackMatter to elevate privileges in a clean way.</p>
 <p>Is important to understand that to get the SYSTEM token BlackMatter will enumerate the processes and get “svchost.exe”, but not only will it check the name of the process, it will also check that the process has the privilege “SeTcbPrivilege”. As only SYSTEM has it by default (and it is one permission that cannot be removed from this “user”) it will be that this process is running under SYSTEM and so it becomes the perfect target to attack with the shellcodes and steal the token that will be duplicated and set for BlackMatter.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129592" src="https://www.mcafee.com/wp-content/uploads/2021/09/check-target-process.png" alt="" width="480" height="280"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129592 localized-article-image" src="../assets/article-images/7c599a6538451e871b8e.jpg" alt=""></p>
 <p><em>FIGURE 15. Checking if the target process is SYSTEM</em></p>
 <p>After this it will decrypt the configuration that it has embedded in one section. BlackMatter has this configuration encrypted and encoded in base64.</p>
 <p>This configuration has a remarkably similar structure to Darkside, offering another clear hint that the developers are one and the same, despite their claims to the contrary.</p>
@@ -142,48 +142,48 @@
 <p>The next action will be to check with the flag to see if a mutex needs to be created to avoid having multiple instances.</p>
 <p>This mutex is unique per machine and is based in the registry entry “MachineGuid” in the key “Cryptography”. If the system has this mutex already the malware will finish itself.</p>
 <p>Making a vaccine with a mutex can sometimes be useful but not in this case as the developers change the algorithm and only need to set the flag to false to avoid creating it.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129595" src="https://www.mcafee.com/wp-content/uploads/2021/09/mutex-creation.png" alt="" width="480" height="223"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129595 localized-article-image" src="../assets/article-images/36cbf91a3dc5488dbf1a.jpg" alt=""></p>
 <p><em>FIGURE 16. Creation of the mutex to avoid multiple instances</em></p>
 <p>After, it will check if it needs to send information to the C2. If it does (usually, but not always) it will get information of the victim machine, such as username, computer name, size of the hard disks, and other information that is useful to the malware developers to know how many machines are infected.</p>
 <p>This information is encoded with base64 and encrypted with AES using the key in the configuration.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129598" src="https://www.mcafee.com/wp-content/uploads/2021/09/C2-data.png" alt="" width="581" height="138"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129598 localized-article-image" src="../assets/article-images/295db612d60e570e2e47.png" alt=""></p>
 <p><em>FIGURE 17. Encrypted information sent to the C2</em></p>
 <p>The C2 addresses are in the configuration (but not all samples have them, in this case the flag to send is false). The malware will try to connect to the C2 using a normal protocol or will use SSL checking the initial “http” of the string.</p>
-<p><em><img decoding="async" loading="lazy" class="size-full wp-image-129601 aligncenter" src="https://www.mcafee.com/wp-content/uploads/2021/09/victim-machine.png" alt="" width="639" height="154"></em></p>
+<p><em><img decoding="async" loading="lazy" class="size-full wp-image-129601 aligncenter localized-article-image" src="../assets/article-images/ca7798b1db38d15032c8.png" alt=""></em></p>
 <p><em>FIGURE 18. Get information of the victim machine and user</em></p>
 <p>The information is prepared in some strings decrypted from the malware and sent in a POST message.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129604" src="https://www.mcafee.com/wp-content/uploads/2021/09/send-by-http-or-https.png" alt="" width="480" height="148"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129604 localized-article-image" src="../assets/article-images/4b221bbc968dfb4384bc.jpg" alt=""></p>
 <p><em>FIGURE 19. Choose to send by HTTP or HTTPS</em></p>
 <p>The message has values to mislead checks and to try and hide the true information as garbage. This “fake” data is calculated randomly.</p>
 <p>The C2 returns garbage data but the malware will check if it starts and ends with the characters “{“  and “}”; if it does the malware will ignore sending the information to another C2.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129607" src="https://www.mcafee.com/wp-content/uploads/2021/09/C2-reply-check.png" alt="" width="480" height="149"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129607 localized-article-image" src="../assets/article-images/53039e98a3a754379aa9.png" alt=""></p>
 <p><em>FIGURE 20. Checking for a reply from the C2 after sending</em></p>
 <p>BlackMatter is a multithread application and the procedure to send data to the C2 is done by a secondary thread.</p>
 <p>After that, BlackMatter will enumerate all units that are FIXED and REMOVABLE to destroy the recycle bin contents. The malware makes it for each unit that has it and are the correct type. One difference with DarkSide is that it has a flag for this behavior while  BlackMatter does not.</p>
 <p>The next action is to delete the shadow volumes using COM to try and avoid detection using the normal programs to manage the shadow volumes. This differs with DarkSide that has a flag for this purpose.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129610" src="https://www.mcafee.com/wp-content/uploads/2021/09/destroying-shadow-volumes.png" alt="" width="528" height="279"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129610 localized-article-image" src="../assets/article-images/15119e1381a958a933a7.png" alt=""></p>
 <p><em>FIGURE 21. Destruction of the shadow volumes using COM</em></p>
 <p>BlackMatter will check another flag and will enumerate all services based on one list in the configuration and will stop target services and delete them.</p>
 <p>This behavior is the same as DarkSide.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129613" src="https://www.mcafee.com/wp-content/uploads/2021/09/stopping-and-deleting-services.png" alt="" width="528" height="317"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129613 localized-article-image" src="../assets/article-images/214aab6568b61fcf0584.png" alt=""></p>
 <p><em>FIGURE 22. Stopping services and deleting them</em></p>
 <p>Processes will be checked and terminated as with DarkSide, based on other configuration flags.</p>
 <p>After terminating the processes BlackMatter will stop the threads from entering suspension or hibernating if someone is using the computer to prevent either of those outcomes occurring when it is encrypting files. This is done using the function “ZwSetThreadExecutionState”.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129616" src="https://www.mcafee.com/wp-content/uploads/2021/09/prevent-hibernation-and-suspension.png" alt="" width="632" height="82"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129616 localized-article-image" src="../assets/article-images/cc3f2a817cb51e9dfa32.jpg" alt=""></p>
 <p><em>FIGURE 23. Preventing the machine being suspended or hibernated</em></p>
 <p>The next action will be to enumerate all units, fixed and on the network, and create threads to encrypt the files. BlackMatter uses Salsa20 to encrypt some part of the file and will save a new block in the end of the file, protected with the RSA key embedded in the configuration with the Salsa20 keys used to encrypt it. This makes BlackMatter slower than many other ransomwares.</p>
 <p>After the encryption it will send to the C2 all information about the encryption process, how many files were crypted, how many files failed, and so on. This information is sent in the manner previously described, but only if the config is set to true.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129619" src="https://www.mcafee.com/wp-content/uploads/2021/09/release-of-the-mutex.png" alt="" width="480" height="107"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129619 localized-article-image" src="../assets/article-images/7fe06a36080e63cc4679.png" alt=""></p>
 <p><em>FIGURE 24. Release of the mutex</em></p>
 <p>If one mutex was created in this moment it will be released. Later it will check the way that the machine boots with the function “GetSystemMetrics”. If the boot was done in Safe Mode BlackMatter will set some keys for persistence in the registry for the next reboot and then attack the system, changing the desktop wallpaper.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129622" src="https://www.mcafee.com/wp-content/uploads/2021/09/safe-mode.png" alt="" width="528" height="103"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129622 localized-article-image" src="../assets/article-images/47091042bfaa97fa2d41.jpg" alt=""></p>
 <p><em>FIGURE 25. Determining whether the system boots in safe mode or normal mode</em></p>
 <p>Of course, it will disable the safeboot options in the machine and reboot it (it is one of the reasons why it needs the privilege of shutdown).</p>
 <p>To ensure it can launch in safe mode, the persistence key value with the path of the malware will start with a ‘*’.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129625" src="https://www.mcafee.com/wp-content/uploads/2021/09/persistence.png" alt="" width="528" height="373"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129625 localized-article-image" src="../assets/article-images/9cad679fc2b4dac87028.jpg" alt=""></p>
 <p><em>FIGURE 26. Setting the persistance registry key</em></p>
 <p>If the machine starts in the normal way, it will change the desktop wallpaper with an alternative generated in runtime with some text about the ransom note.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129628" src="https://www.mcafee.com/wp-content/uploads/2021/09/wallpaper.png" alt="" width="480" height="295"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-129628 localized-article-image" src="../assets/article-images/3f0935c1ead238731e5c.png" alt=""></p>
 <p><em>FIGURE 27. BlackMatter makes the new wallpaper in runtime</em></p>
 <h2>VERSIONS 1.9 AND 2.0</h2>
 <p>The new versions have some differences compared with versions 1.2 to 1.6:</p>
@@ -214,7 +214,7 @@
 <p>Though the behavior of other programs may be unpredictable, the vaccine is easy to make, and the system will boot, showing that the BlackMatter programmers made a mistake in the design of the code.</p>
 <p>This vaccine works for all versions, including 2.0.</p>
 <h2>MITRE ATT&amp;CK</h2>
-<p>The sample uses the following MITRE ATT&amp;CK<img decoding="async" src="https://s.w.org/images/core/emoji/13.0.1/72x72/2122.png" alt="™" class="wp-smiley"> techniques:</p>
+<p>The sample uses the following MITRE ATT&amp;CK<img decoding="async" src="../assets/article-images/7fb05033b29bbcdfa300.png" alt="™" class="wp-smiley article-emoji"> techniques:</p>
 <table width="601">
 <tbody>
 <tr>
