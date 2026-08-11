@@ -38,6 +38,7 @@ For Azure, add `hacksrelease.com` as a custom domain after deployment verificati
 ## Customize
 
 - Re-run `tools/import-wordpress.ps1` to refresh published articles from WordPress.
+- Run `tools/localize-article-images.ps1` after an import to download responsive article images and remove fragile hotlinks. Add `-UseFallbackForUnavailable` when legacy sources reject downloads; those images are replaced with the local HacksRelease article graphic instead of remaining broken.
 - Article metadata is generated in `data/posts.json`.
 - Adjust colors and layout variables at the top of `styles.css`.
 - Replace `assets/cyber-hero.png` with another wide image while keeping the same filename.

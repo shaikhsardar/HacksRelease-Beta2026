@@ -27,35 +27,35 @@
   <main id="article">
     <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>Clever Billing Fraud Applications on Google Play: Etinu</h1><p class="article-deck">A new wave of fraudulent apps has made its way to the Google Play store,</p><div class="article-byline"><strong>HacksRelease</strong><span>Apr 20, 2021</span><span id="readTime"></span></div></header>
     
-    <article class="article-content shell"><div><img loading="lazy" decoding="async" width="300" height="200" src="https://www.mcafee.com/wp-content/uploads/2021/01/AdobeStock_350x233-300x200.jpeg" class="attachment-medium size-medium wp-post-image" alt="Saibāsekyuriti"></div>
+    <article class="article-content shell"><div><img loading="lazy" decoding="async" src="../assets/article-images/hacksrelease-article-fallback.svg" class="attachment-medium size-medium wp-post-image localized-article-image" alt="Saibāsekyuriti"></div>
 <p>A new wave of fraudulent apps has made its way to the Google Play store, targeting Android users in Southwest Asia and the Arabian Peninsula as well—to the tune of more than 700,000 downloads before detection by McAfee Mobile Research and co-operation with Google to remove the apps.</p>
-<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-120346" src="https://www.mcafee.com/wp-content/uploads/2021/04/1-1.png" alt="" width="974" height="785"></p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-120346 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 1. Infected Apps on Google Play</em></p>
 <p>Posing as photo editors, wallpapers, puzzles, keyboard skins, and other camera-related apps, the malware embedded in these fraudulent apps hijack SMS message notifications and then make unauthorized purchases. While apps go through a review process to ensure that they are legitimate, these fraudulent apps made their way into the store by submitting a clean version of the app for review and then introducing the malicious code via updates to the app later.</p>
-<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-120349" src="https://www.mcafee.com/wp-content/uploads/2021/04/2-1.png" alt="" width="636" height="280"></p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-120349 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 2. Negative reviews on Google Play</em></p>
 <p><a href="https://www.mcafeemobilesecurity.com/" target="_blank" rel="noopener noreferrer">McAfee Mobile Security</a> detects this threat as Android/Etinu and alerts mobile users if they are present. The McAfee Mobile Research team continues to monitor this threat and is likewise continuing its co-operation with Google to remove these and other malicious applications on Google Play.</p>
 <h2><strong>Technical analysis</strong></h2>
 <p>In terms of details, the malware embedded in these apps takes advantage of dynamic code loading. Encrypted payloads of malware appear in the assets folder associated with the app, using names such as “cache.bin,” “settings.bin,” “data.droid,” or seemingly innocuous “.png” files, as illustrated below.</p>
-<p><img loading="lazy" decoding="async" class="aligncenter wp-image-120352 size-full" src="https://www.mcafee.com/wp-content/uploads/2021/04/3-1.png" alt="" width="576" height="140"></p>
+<p><img loading="lazy" decoding="async" class="aligncenter wp-image-120352 size-full localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 3. Encrypted resource sneaked into the assets folder</em></p>
-<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-120355" src="https://www.mcafee.com/wp-content/uploads/2021/04/4-1.png" alt="" width="546" height="196"></p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-120355 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 4. Decryption flow</em></p>
 <p>The figure above shows the decryption flow. Firstly, the hidden malicious code in the main .apk opens “1.png” file in the assets folder, decrypts it to “loader.dex,” and then loads the dropped .dex. The “1.png” is encrypted using RC4 with the package name as the key. The first payload creates HTTP POST request to the C2 server.</p>
 <p>Interestingly, this malware uses key management servers. It requests keys from the servers for the AES encrypted second payload, “2.png”. And the server returns the key as the “s” value of JSON. Also, this malware has self-update function. When the server responds “URL” value, the content in the URL is used instead of “2.png”. However, servers do not always respond to the request or return the secret key.</p>
-<p><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-120358" src="https://www.mcafee.com/wp-content/uploads/2021/04/5-1-1024x366.png" alt="" width="1024" height="366"></p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-120358 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 5. Updated payload response</em></p>
 <p>As always, the most malicious functions reveal themselves in the final stage. The malware hijacks the Notification Listener to steal incoming SMS messages like <a href="https://medium.com/csis-techblog/analysis-of-joker-a-spy-premium-subscription-bot-on-googleplay-9ad24f044451" target="_blank" rel="noopener noreferrer">Android Joker</a> malware does, without the SMS read permission. Like a chain system, the malware then passes the notification object to the final stage. When the notification has arisen from the default SMS package, the message is finally sent out using WebView JavaScript Interface.</p>
-<p><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-120361" src="https://www.mcafee.com/wp-content/uploads/2021/04/6-1-1024x293.png" alt="" width="1024" height="293"></p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-120361 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 6. Notification delivery flow</em></p>
 <p>As a result of our additional investigation on C2 servers, following information was found, including carrier, phone number, SMS message, IP address, country, network status, and so forth—along with auto-renewing subscriptions:</p>
-<p><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-120364" src="https://www.mcafee.com/wp-content/uploads/2021/04/7-1-1024x679.png" alt="" width="1024" height="679"></p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-120364 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 7. Leaked data</em></p>
 <h2><strong>Further threats like these to come?</strong></h2>
 <p>We expect that threats which take advantage of Notification Listener will continue to flourish. The McAfee Mobile Research team continues to monitor these threats and protect customers by analyzing potential malware and working with app stores to remove it. Further, using <a href="https://www.mcafeemobilesecurity.com/" target="_blank" rel="noopener noreferrer">McAfee Mobile Security</a> can detect such threats and protect you from them via its regular updates. However, it’s important to pay attention to apps that request SMS-related permissions and Notification Listener permissions. Simply put, legitimate photo and wallpaper apps simply won’t ask for those because they’re not necessary for such apps to run. If a request seems suspicious, don’t allow it.</p>
 <h2>Technical Data and IOCs</h2>
 <p>MITRE ATT&amp;CK Matrix</p>
-<p><img loading="lazy" decoding="async" class="wp-image-120367 size-full alignnone" src="https://www.mcafee.com/wp-content/uploads/2021/04/8-1.png" alt="" width="552" height="234"></p>
+<p><img loading="lazy" decoding="async" class="wp-image-120367 size-full alignnone localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <h2>IoCs</h2>
 <table width="604">
 <tbody>

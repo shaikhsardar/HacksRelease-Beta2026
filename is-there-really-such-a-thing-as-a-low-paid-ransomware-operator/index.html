@@ -27,7 +27,7 @@
   <main id="article">
     <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>Is There Really Such a Thing as a Low-Paid Ransomware Operator?</h1><p class="article-deck">Introduction Going by recent headlines you could be forgiven for thinking all ransomware operators are</p><div class="article-byline"><strong>HacksRelease</strong><span>Oct 19, 2021</span><span id="readTime"></span></div></header>
     
-    <article class="article-content shell"><div><img decoding="async" width="300" height="200" src="https://www.mcafee.com/wp-content/uploads/2021/09/Picture1-1-300x200.png" class="attachment-medium size-medium wp-post-image" alt="" loading="lazy"></div>
+    <article class="article-content shell"><div><img decoding="async" src="../assets/article-images/hacksrelease-article-fallback.svg" class="attachment-medium size-medium wp-post-image localized-article-image" alt="" loading="lazy"></div>
 <h2>Introduction</h2>
 <p>Going by recent headlines you could be forgiven for thinking all ransomware operators are raking in millions of ill-gotten dollars each year from their nefarious activities.</p>
 <p>Lurking in the shadows of every large-scale attack by organized gangs of cybercriminals, however, there can be found a multitude of smaller actors who do not have access to the latest ransomware samples, the ability to be affiliates in the <a href="https://www.mcafee.com/blogs/enterprise/mcafee-enterprise-atr/how-groove-gang-is-shaking-up-the-ransomware-as-a-service-market-to-empower-affiliates/" target="_blank" rel="noopener">post-DarkSide RaaS world</a> or the financial clout to tool up at speed.</p>
@@ -36,27 +36,27 @@
 <h2>The Rich Get Richer</h2>
 <p>For years, the McAfee Enterprise Advanced Threat Research (ATR) team has observed the <a href="https://www.mcafee.com/blogs/enterprise/mcafee-enterprise-atr/mcafee-enterprise-advanced-threat-research-report-ransomwares-increasing-prevalence/" target="_blank" rel="noopener">proliferation of ransomware</a> and the birth and <a href="https://www.mcafee.com/blogs/enterprise/mcafee-enterprise-atr/blackmatter-ransomware-analysis-the-dark-side-returns/" target="_blank" rel="noopener">(apparent) death</a> of large organized gangs of operators. The most notorious of these gangs have extorted huge sums of money from their victims, by charging for decryption of data or by holding the data itself to ransom against the threat of publication on their ‘leak’ websites.</p>
 <p>With the income of such tactics sometimes running into the millions of dollars, such as with the <a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/take-a-netwalk-on-the-wild-side/" target="_blank" rel="noopener">Netwalker ransomware</a> that generated 25 million USD between 1 March and 27 July 2020, we speculate that much of those ill-gotten funds are subsequently used to build and maintain arsenals of offensive cyber tools, allowing the most successful cybercriminals to stay one step ahead of the chasing pack</p>
-<p><img decoding="async" loading="lazy" class="size-full wp-image-130300 aligncenter" src="https://www.mcafee.com/wp-content/uploads/2021/10/0-day.png" alt="" width="523" height="132"></p>
+<p><img decoding="async" loading="lazy" class="size-full wp-image-130300 aligncenter localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 1: Babuk group looking for a corporate VPN 0-Day</em></p>
 <p>As seen in the image above, cybercriminals with access to underground forums and deep pockets have the means to pay top dollar for the tools they need to continually generate more income, with this particular Babuk operator offering up 50,000 USD for a 0-day targeting a corporate virtual private network (VPN) which would allow easy access to a new victim.</p>
 <h2>The Lowly-Paid Don’t Necessarily Stay That Way</h2>
 <p>For smaller ransomware operators, who do not have affiliation with a large group, the technical skills to create their own devastating malware or the financial muscle to buy what they need, the landscape looks rather different.</p>
 <p>Unable to build equally effective attack chains, from initial access through to data exfiltration, their opportunities to make illegal profits are far slimmer in comparison to the behemoths of the ransomware market.</p>
 <p>Away from the gaze of researchers who typically focus on the larger ransomware groups, many individuals and smaller groups are toiling in the background, attempting to evolve their own operations any way they can. One such method we have observed is through the use of leaks, such as the recent online posting of Babuk’s builder and source code.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130309" src="https://www.mcafee.com/wp-content/uploads/2021/10/Babuk-builder.png" alt="" width="478" height="594"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130309 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 2: Babuk builder public leak on Twitter</em></p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130312" src="https://www.mcafee.com/wp-content/uploads/2021/10/Babuk-source-code.png" alt="" width="622" height="188"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130312 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 3: Babuk source code leak on underground forum</em></p>
 <p>McAfee Enterprise ATR has seen two distinct types of cybercriminal taking advantage of leaks such as this. The first group, which we presume to be less tech-savvy, has merely copied and pasted the builder, substituting the Bitcoin address in the ransom note with their own. The second group has gone further, using the source material to iterate their own versions of Babuk, complete with additional features and new packers.</p>
 <p>Thus, even those operators at the bottom of the ransomware food chain have the opportunity to build on others’ work, to stake their claim on a proportion of the money to be made from data exfiltration and extortion.</p>
 <h2>ATR’s Theory of Evolution</h2>
 <p>A Yara rule dedicated to Babuk ransomware triggered a new sample uploaded on VirusTotal, which brings us to our ‘lowly-paid’ ransomware actor.</p>
 <p>From a quick glance at the sample we can deduce that it is a copied and pasted binary output from Babuk’s builder, with an edited ransom note naming the version “Delta Plus”, two recovery email addresses and a new Bitcoin address for payments:</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130315" src="https://www.mcafee.com/wp-content/uploads/2021/10/Delta-Plus.png" alt="" width="622" height="361"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130315 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 4: Strings content of “Delta Plus” named version of Babuk</em></p>
 <p>We’ve seen the two email recovery addresses before – they have been used to deliver random ransomware in the past and, by using them to pivot, we were able to delve into the actor’s resume:</p>
 <p>The first email address, retrievedata300@gmail.com, has been used to drop a .NET ransomware mentioning “Delta Plus”:</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130318" src="https://www.mcafee.com/wp-content/uploads/2021/10/Strings-content.png" alt="" width="622" height="268"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130318 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 5: Strings content of .NET ransomware related to previous Delta</em> <em>ransomware activities</em></p>
 <table width="552">
 <tbody>
@@ -83,13 +83,13 @@
 </tbody>
 </table>
 <p>The ransomware is pretty simple to analyze; all mechanisms are declared, and command lines, registry modification, etc., are hardcoded in the binary.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130321" src="https://www.mcafee.com/wp-content/uploads/2021/10/analysis-1.png" alt="" width="337" height="464"></p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130324" src="https://www.mcafee.com/wp-content/uploads/2021/10/analysis-2.png" alt="" width="622" height="192"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130321 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130324 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 6: .NET analysis with command line details</em></p>
 <p>In fact, the actor’s own ransomware is so poorly developed (no packing, no obfuscation, command lines embedded in the binary and the fact that the .NET language is easy to analyze) that it is hardly surprising they started using the Babuk builder instead.</p>
 <p>By way of contrast, their new project is well developed, easy to use and efficient, no to mention painful to analyze (as it is written in the <a href="https://www.mcafee.com/enterprise/en-us/assets/reports/rp-babuk-moving-to-vm-nix-systems.pdf">Golang language</a>) and provides executables for Windows, Linux and network attached storage (NAS) systems.</p>
 <p>The second email address, deltapaymentbitcoin@gmail.com, has been used to drop an earlier version of the .NET ransomware</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130327" src="https://www.mcafee.com/wp-content/uploads/2021/10/Strings-content-2.png" alt="" width="622" height="245"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130327 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 7: Strings content from first version of .NET ransomware</em></p>
 <table width="600">
 <tbody>
@@ -132,8 +132,8 @@
 </tbody>
 </table>
 <p>Thanks to a misconfiguration, files hosted on those two domains are accessible through Open Directory (OpenDir), which is a list of direct links to files stored on a server:</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130330" src="https://www.mcafee.com/wp-content/uploads/2021/10/index-1.png" alt="" width="521" height="294"></p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130333" src="https://www.mcafee.com/wp-content/uploads/2021/10/index-2.png" alt="" width="521" height="294"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130330 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130333 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 8: Open Directories website where samples are hosted</em></p>
 <ul>
 <li>bat.rar: A PowerShell script used to perform several operations:
@@ -144,32 +144,32 @@
 </ul>
 </li>
 </ul>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130336" src="https://www.mcafee.com/wp-content/uploads/2021/10/privilege-escalation.png" alt="" width="622" height="293"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130336 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 9: Privilege escalation to get system rights</em></p>
 <ul>
 <li>exe.rar: Delta Plus ransomware</li>
 <li>reg.rar: Registry values used to disable Windows Defender</li>
 </ul>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130339" src="https://www.mcafee.com/wp-content/uploads/2021/10/Windows-Defender.png" alt="" width="622" height="177"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130339 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 10: Registry value modifications to disable Windows Defender</em></p>
 <p>Other domains where files are hosted contain different tools used during attack operations:</p>
 <ul>
 <li>We’ve found two methods employed by the operator, which we assume to be used for initial access: First, a fake Flash Player installer and, secondly, a fake Anydesk remote tool installer used to drop the ransomware. Our theory about Flash Player initial access has been confirmed by checking the IP that hosts most of the domains:</li>
 </ul>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130342" src="https://www.mcafee.com/wp-content/uploads/2021/10/Fake-Flash.png" alt="" width="622" height="519"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130342 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 11: Fake Flash website used to download fake Flash installer</em></p>
 <p>When logging in, the website warns you that your Flash Player version is outdated and tries to download the Fake Flash Player installer:</p>
-<p><em><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130345" src="https://www.mcafee.com/wp-content/uploads/2021/10/JavaScript-variables.png" alt="" width="444" height="146"></em></p>
+<p><em><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130345 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></em></p>
 <p><em>Figure 12: JavaScript variables used to drop fake Flash Installer</em></p>
 <p>A secondary site appears to have also been utilized in propagating the fake Flash Player, though it is currently offline :</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130348" src="https://www.mcafee.com/wp-content/uploads/2021/10/JavaScript-Function.png" alt="" width="545" height="143"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130348 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 13: JavaScript function to download the fake Flash Installer from </em> <em>another website</em></p>
 <ul>
 <li>Portable Executable (PE) files used to launch PowerShell command lines to delete shadow copies, exclude Windows Defender and import registry keys from “Update.reg.rar” to disable Windows defender.</li>
 <li>A PE file used for several purposes: Exfiltrating files from the victim, keylogging, checking if the system has already been held to ransom, getting system information, obtaining user information and to create and stop processes.</li>
 </ul>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130351" src="https://www.mcafee.com/wp-content/uploads/2021/10/functions.png" alt="" width="373" height="618"></p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130354" src="https://www.mcafee.com/wp-content/uploads/2021/10/C2.png" alt="" width="503" height="175"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130351 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130354 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 14: Functions and C2 configuration from ransomware sample</em></p>
 <p>(host used for extraction)</p>
 <ul>
@@ -182,7 +182,7 @@
 <p>By using this hash, we were able to map the infrastructure by looking for other IPs sharing the same SSH key + fingerprintings.</p>
 <p>At least 174 IPs are sharing the same SSH pattern (key, fingerprint, etc.); all findings are available in the IOCs section.</p>
 <p>Some IPs are hosting different file types, maybe related to previous campaigns:</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130357" src="https://www.mcafee.com/wp-content/uploads/2021/10/previous-campaigns.png" alt="" width="622" height="248"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130357 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 15: Open Directory website probably used by the same actor for previous campaigns</em></p>
 <h2>Bitcoin Interests</h2>
 <p>Most of the ransomware samples used by the actor mention different Bitcoin (BTC) addresses which we assume is an effort to obscure their activity.</p>
@@ -193,7 +193,7 @@
 <li>1Faiem4tYq7JQki1qeL1djjenSx3gCu1vk</li>
 <li>bc1q2n23xxx2u8hqsnvezl9rewh2t8myz4rqvmdzh2</li>
 </ul>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130360" src="https://www.mcafee.com/wp-content/uploads/2021/10/follow-the-money.png" alt="" width="661" height="290"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-130360 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure 16: Follow the money with CipherTrace</em></p>
 <h2>Ransomware Isn’t Just About Survival of the Fittest</h2>
 <p>As we have seen above, our example threat actor has evolved over time, moving from simplistic ransomware and demands in the hundreds of dollars, to toying with at least two builder leaks and ransom amounts in the thousands of dollars range.</p>

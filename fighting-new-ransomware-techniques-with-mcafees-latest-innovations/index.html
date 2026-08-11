@@ -27,7 +27,7 @@
   <main id="article">
     <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>Fighting new Ransomware Techniques with McAfee’s Latest Innovations</h1><p class="article-deck">In 2021 ransomware attacks have been dominant among the bigger cyber security stories. Hence, I</p><div class="article-byline"><strong>HacksRelease</strong><span>Jul 20, 2021</span><span id="readTime"></span></div></header>
     
-    <article class="article-content shell"><div><img decoding="async" width="300" height="169" src="https://www.mcafee.com/wp-content/uploads/2021/07/Partners_Sensors_Enterprise_TW-300x169.png" class="attachment-medium size-medium wp-post-image" alt="" loading="lazy"></div>
+    <article class="article-content shell"><div><img decoding="async" src="../assets/article-images/80e83d73b6506c1f9a39.png" class="attachment-medium size-medium wp-post-image localized-article-image" alt="" loading="lazy"></div>
 <p>In 2021 ransomware attacks have been dominant among the bigger cyber security stories. Hence, I was not surprized to see that <a href="https://www.mcafee.com/enterprise/en-us/assets/reports/rp-threats-jun-2021.pdf" target="_blank" rel="noopener">McAfee’s June 2021 Threat report</a> is primarily focused on this topic.</p>
 <p>This report provides a large range of statistics using the McAfee data lake behind <a href="https://www.mcafee.com/enterprise/en-us/products/mvision-insights.html" target="_blank" rel="noopener">MVISION Insights</a>, including the Top MITRE ATT&amp;CK Techniques. In this report I highlight the following MITRE techniques:</p>
 <ol>
@@ -53,7 +53,7 @@
 </ul>
 <p>Moreover, most ransomware attacks require some form of access to a command-and-control server to be fully operational.</p>
 <p><a href="https://www.mcafee.com/enterprise/en-gb/products/remote-browser-isolation.html" target="_blank" rel="noopener">McAfee Remote Browser Isolation (RBI)</a> ensures no malicious web content ever even reaches enterprise endpoints’ web browsers by isolating all browsing activity to unknown and risky <u>websites</u> into a remote virtual environment. With spear phishing links, RBI works best when running the mail client in the web browser. The user systems cannot be compromised if web code or files cannot run on them, making RBI the most powerful form of web threat protection available. RBI is included in most McAfee United Cloud Edge (UCE) licenses at no additional cost.</p>
-<p><u><img decoding="async" loading="lazy" class="aligncenter wp-image-124724 size-full" src="https://www.mcafee.com/wp-content/uploads/2021/07/remote-browser-isolation.png" alt="" width="750" height="320"></u></p>
+<p><u><img decoding="async" loading="lazy" class="aligncenter wp-image-124724 size-full localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></u></p>
 <p>Figure 1. Concept of Remote Browser Isolation</p>
 <p><a href="https://www.mcafee.com/enterprise/en-us/assets/faqs/faq-client-proxy.pdf" target="_blank" rel="noopener">McAfee Client Proxy (MCP</a>) controls all web traffic, including ransomware web traffic initiated without a web browser by tools like MEGAsync and Rclone. MCP is part of McAfee United Cloud Edge (UCE).</p>
 <h2>Protection Against Fileless Attacks</h2>
@@ -64,7 +64,7 @@
 <li><strong><em>User Execution (Execution)</em></strong></li>
 </ul>
 <p>Many ransomware attacks also use <strong>PowerShell.</strong></p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124730" src="https://www.mcafee.com/wp-content/uploads/2021/07/kill-chain-with-fileless.png" alt="" width="1314" height="633"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124730 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>Figure 2. Example of an attack kill chain with fileless</p>
 <p>McAfee provides a<a href="https://www.mcafee.com/enterprise/en-us/security-awareness/ransomware/what-is-fileless-malware.html" target="_blank" rel="noopener"> large range of technologies</a> which protect against fileless attack methods, including <a href="https://kc.mcafee.com/corporate/index?page=content&amp;id=KB94048" target="_blank" rel="noopener">McAfee ENS (Endpoint Security) Exploit prevention</a> and <a href="https://docs.mcafee.com/bundle/endpoint-security-10.7.x-common-product-guide-windows/page/GUID-10B73A84-2A41-49B0-BE04-28825F8A5E10.html" target="_blank" rel="noopener">McAfee ENS 10.7 Adaptive Threat Protection</a> (ATP). Here are few examples of Exploit Prevention and ATP rules:</p>
 <ul>
@@ -74,7 +74,7 @@
 <li>ATP 502: Prevent new services from being created via sc.exe or powershell.exe</li>
 </ul>
 <p>Regarding the use on Mimikatz in the example above, the new <a href="https://docs.mcafee.com/bundle/endpoint-security-10.7.x-common-product-guide-windows/page/GUID-E76A09F8-4A07-4AA5-B733-5BC24AC9BB21.html" target="_blank" rel="noopener">McAfee ENS 10.7 ATP Credential Theft Protection</a> is designed to cease attacks against Windows LSASS so that you do not need to rely on the detection of Mimikatz.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124733" src="https://www.mcafee.com/wp-content/uploads/2021/07/exploit-prevention-rules.png" alt="" width="601" height="106"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124733 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>Figure 3. Example of Exploit Prevention rules related to Mimikatz</p>
 <p>ENS 10.7 ATP is now included in most McAfee Endpoint Security licenses at no additional cost.</p>
 <h2>Proactive Monitoring and Hunting with MVISION EDR</h2>
@@ -84,9 +84,9 @@
 </ul>
 <p>For example, RDP (Windows Remote Desktop Protocol) is a common initial access used by ransomware attacks. You may have a policy that already prohibits or restricts RDP but how do you know it is enforced on every endpoint?</p>
 <p><a href="https://www.mcafee.com/enterprise/en-us/products/mvision-edr.html">With MVISION EDR</a> (Endpoint Detection and Response) you can perform a real time search across all managed systems to see what is happening right now.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124736" src="https://www.mcafee.com/wp-content/uploads/2021/07/real-time-search.jpg" alt="" width="1379" height="640"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124736 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>Figure 4. MVISION EDR Real-time Search to verify if RDP is enabled or disabled on a system</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124739" src="https://www.mcafee.com/wp-content/uploads/2021/07/MVision-EDR.jpg" alt="" width="903" height="352"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124739 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>Figure 5. MVISION EDR Real-time Search to identify systems with active connections on RDP</p>
 <p>MVISION EDR maintains a history of network connections inbound and outbound from the client. Performing an historical search for network traffic could identify systems that actively communicated on port 3389 to unauthorized addresses, potentially detecting attempts at exploitation.</p>
 <p>MVISION EDR also enables proactive monitoring by a security analyst. The Monitoring Dashboard helps the analyst in the SOC quickly triage suspicious behavior.</p>
@@ -106,7 +106,7 @@
 <p>Regarding the following technique from the McAfee June 2021 Threat Report:</p>
 <p><strong><em>Credentials from Web Browsers (Credential Access)</em></strong></p>
 <p>MVISION Insights can display the detections in your environment as well as prevalence statistics.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124742" src="https://www.mcafee.com/wp-content/uploads/2021/07/lazagne.png" alt="" width="751" height="312"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124742 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>Figure 6. Prevalence statistics from MVISION Insights on the LAZAGNE tool</p>
 <p>MVISION Insights is included in several Endpoint Security licenses.</p>
 <h2>Rollback of Ransomware Encryption</h2>
@@ -115,7 +115,7 @@
 <li><strong><em>Data encrypted for impact (Impact)</em></strong></li>
 </ul>
 <p><a href="https://docs.mcafee.com/bundle/endpoint-security-10.7.x-common-product-guide-windows/page/GUID-1148457A-F700-4CD8-9786-56A48B9642D0.html" target="_blank" rel="noopener">McAfee ENS 10.7 Adaptive Threat Protection</a> (ATP) provides dynamic application containment of suspicious processes and enhanced remediation with an automatic rollback of the ransomware encryption.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124745" src="https://www.mcafee.com/wp-content/uploads/2021/07/rollback-remediation.png" alt="" width="385" height="177"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124745 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>Figure 7. Configuration of Rollback remediation in ENS 10.7</p>
 <p>You can see how files impacted by ransomware can be restored through Enhanced Remediation in <a href="https://www.youtube.com/watch?v=OwJSZT2U4kM&amp;feature=emb_logo" target="_blank" rel="noopener">this video.</a> For more best practices on tuning Dynamic Application Containment rules, check the knowledge base article <a href="https://kc.mcafee.com/corporate/index?page=content&amp;id=KB87843" target="_blank" rel="noopener">here</a>.</p>
 <h2>Additional McAfee Protection Against Ransomware</h2>

@@ -27,13 +27,13 @@
   <main id="article">
     <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>The Newest Malicious Actor: “Squirrelwaffle” Malicious Doc.</h1><p class="article-deck">Authored By Kiran Raj Due to their widespread use, Office Documents are commonly used by</p><div class="article-byline"><strong>HacksRelease</strong><span>Nov 10, 2021</span><span id="readTime"></span></div></header>
     
-    <article class="article-content shell"><div><img decoding="async" width="300" height="200" src="https://www.mcafee.com/wp-content/uploads/2021/11/300x200_Squirrelwaffle.jpg" class="attachment-medium size-medium wp-post-image" alt="" loading="lazy"></div>
+    <article class="article-content shell"><div><img decoding="async" src="../assets/article-images/hacksrelease-article-fallback.svg" class="attachment-medium size-medium wp-post-image localized-article-image" alt="" loading="lazy"></div>
 <p>Authored By Kiran Raj</p>
 <p>Due to their widespread use, Office Documents are commonly used by Malicious actors as a way to distribute their malware. McAfee Labs have observed a new threat “Squirrelwaffle” which is one such emerging malware that was observed using office documents in mid-September that infects systems with CobaltStrike.</p>
 <p>In this Blog, we will have a quick look at the SquirrelWaffle malicious doc and understand the Initial infection vector.</p>
 <p>Geolocation based stats of Squirrelwaffle malicious doc observed by McAfee from September 2021</p>
 <p> </p>
-<figure aria-describedby="caption-attachment-131146" class="wp-caption aligncenter"><img decoding="async" loading="lazy" class="size-full wp-image-131146" src="https://www.mcafee.com/wp-content/uploads/2021/11/Figure1-Geo-based-stats-of-SquirrelWaffle-Malicious-Doc.png" alt="Figure1- Geo based stats of SquirrelWaffle Malicious Doc" width="780" height="483"><figcaption class="wp-caption-text">Figure1- Geo-based stats of SquirrelWaffle Malicious Doc</figcaption></figure>
+<figure aria-describedby="caption-attachment-131146" class="wp-caption aligncenter"><img decoding="async" loading="lazy" class="size-full wp-image-131146 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt="Figure1- Geo based stats of SquirrelWaffle Malicious Doc"><figcaption class="wp-caption-text">Figure1- Geo-based stats of SquirrelWaffle Malicious Doc</figcaption></figure>
 <p> </p>
 <h2>Infection Chain</h2>
 <ol>
@@ -43,21 +43,21 @@
 <li>The dropped VBS script is invoked via <strong><em>exe</em></strong> to download malicious DLLs</li>
 <li>Thedownloaded DLLs are executed via <strong><em>exe</em></strong> with an argument of export function “<strong><em>ldr</em></strong>”</li>
 </ol>
-<figure aria-describedby="caption-attachment-131152" class="wp-caption aligncenter"><img decoding="async" loading="lazy" class="wp-image-131152 size-full" src="https://www.mcafee.com/wp-content/uploads/2021/11/Figure2-Infection-Chain.png" alt="Figure-2: Infection Chain" width="877" height="586"><figcaption class="wp-caption-text">Figure-2: Infection Chain</figcaption></figure>
+<figure aria-describedby="caption-attachment-131152" class="wp-caption aligncenter"><img decoding="async" loading="lazy" class="wp-image-131152 size-full localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt="Figure-2: Infection Chain"><figcaption class="wp-caption-text">Figure-2: Infection Chain</figcaption></figure>
 <h2>Malicious Doc Analysis</h2>
 <p>Here is how the face of the document looks when we open the document (figure 3). Normally, the macros are disabled to run by default by Microsoft Office. The malware authors are aware of this and hence present a lure image to trick the victims guiding them into enabling the macros.</p>
-<figure aria-describedby="caption-attachment-131155" class="wp-caption aligncenter"><img decoding="async" loading="lazy" class="size-full wp-image-131155" src="https://www.mcafee.com/wp-content/uploads/2021/11/Figure-3-Image-of-Word-Document-Face.png" alt="Figure-3: Image of Word Document Face" width="628" height="278"><figcaption class="wp-caption-text">Figure-3: Image of Word Document Face</figcaption></figure>
+<figure aria-describedby="caption-attachment-131155" class="wp-caption aligncenter"><img decoding="async" loading="lazy" class="size-full wp-image-131155 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt="Figure-3: Image of Word Document Face"><figcaption class="wp-caption-text">Figure-3: Image of Word Document Face</figcaption></figure>
 <h2>UserForms and VBA</h2>
 <p>The VBA Userform Label components present in the Word document (Figure-4) is used to store all the content required for the VBS file. In Figure-3, we can see the userform’s Labelbox “<strong>t2</strong>” has VBS code in its caption.</p>
 <p>Sub routine “eFile()” retrieves the LabelBox captions and writes it to a <strong>C:ProgramdataPin.vbs</strong> and executes it using <strong>cscript.exe</strong></p>
 <p><u>Cmd line</u>: <em>cmd /c cscript.exe C:ProgramdataPin.vbs</em></p>
-<figure aria-describedby="caption-attachment-131158" class="wp-caption aligncenter"><img decoding="async" loading="lazy" class="wp-image-131158 size-full" src="https://www.mcafee.com/wp-content/uploads/2021/11/Figure-4-Image-of-Userforms-and-VBA.png" alt="Figure-4: Image of Userforms and VBA" width="784" height="385"><figcaption class="wp-caption-text">Figure-4: Image of Userforms and VBA</figcaption></figure>
+<figure aria-describedby="caption-attachment-131158" class="wp-caption aligncenter"><img decoding="async" loading="lazy" class="wp-image-131158 size-full localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt="Figure-4: Image of Userforms and VBA"><figcaption class="wp-caption-text">Figure-4: Image of Userforms and VBA</figcaption></figure>
 <h2><em>VBS Script Analysis</em></h2>
 <p>The dropped VBS Script is obfuscated (Figure-5) and contains 5 URLs that host payloads. The script runs in a loop to download payloads using <strong><em>powershell</em></strong> and writes to <strong><em>C:Programdata</em></strong> location in the format /<strong>www-[1-5].dl</strong>l/. Once the payloads are downloaded, it is executed using <strong><em>rundll32.exe</em></strong> with export function name as parameter “<strong><em><u>ldr</u></em></strong>”</p>
-<figure aria-describedby="caption-attachment-131161" class="wp-caption aligncenter"><img decoding="async" loading="lazy" class="wp-image-131161 size-full" src="https://www.mcafee.com/wp-content/uploads/2021/11/Figure-5-Obfuscated-VBS-script.png" alt="Figure-5: Obfuscated VBS script" width="787" height="363"><figcaption class="wp-caption-text">Figure-5: Obfuscated VBS script</figcaption></figure>
+<figure aria-describedby="caption-attachment-131161" class="wp-caption aligncenter"><img decoding="async" loading="lazy" class="wp-image-131161 size-full localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt="Figure-5: Obfuscated VBS script"><figcaption class="wp-caption-text">Figure-5: Obfuscated VBS script</figcaption></figure>
 <p><strong><em><u>De-obfuscated VBS script</u></em></strong></p>
 <p>VBS script after de-obfuscating (Figure-6)</p>
-<figure aria-describedby="caption-attachment-131164" class="wp-caption aligncenter"><img decoding="async" loading="lazy" class="wp-image-131164 size-full" src="https://www.mcafee.com/wp-content/uploads/2021/11/Figure-6-De-obfuscated-VBS-script.png" alt="Figure-6: De-obfuscated VBS script" width="784" height="174"><figcaption class="wp-caption-text">Figure-6: De-obfuscated VBS script</figcaption></figure>
+<figure aria-describedby="caption-attachment-131164" class="wp-caption aligncenter"><img decoding="async" loading="lazy" class="wp-image-131164 size-full localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt="Figure-6: De-obfuscated VBS script"><figcaption class="wp-caption-text">Figure-6: De-obfuscated VBS script</figcaption></figure>
 <h2>MITRE ATT&amp;CK</h2>
 <p>Different techniques &amp; tactics are used by the malware and we mapped these with the MITRE ATT&amp;CK platform.</p>
 <ul>

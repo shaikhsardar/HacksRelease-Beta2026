@@ -27,24 +27,24 @@
   <main id="article">
     <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>REvil Ransomware Uses DLL Sideloading</h1><p class="article-deck">This blog was written byVaradharajan Krishnasamy, Karthickkumar, Sakshi Jaiswal Introduction Ransomware attacks are one of</p><div class="article-byline"><strong>HacksRelease</strong><span>Jul 16, 2021</span><span id="readTime"></span></div></header>
     
-    <article class="article-content shell"><div><img decoding="async" width="300" height="157" src="https://www.mcafee.com/wp-content/uploads/2021/07/RT_Threat_Analsysis-300x157.jpg" class="attachment-medium size-medium wp-post-image" alt="" loading="lazy"></div>
+    <article class="article-content shell"><div><img decoding="async" src="../assets/article-images/hacksrelease-article-fallback.svg" class="attachment-medium size-medium wp-post-image localized-article-image" alt="" loading="lazy"></div>
 <p>This blog was written byVaradharajan Krishnasamy, Karthickkumar, Sakshi Jaiswal</p>
 <h2>Introduction</h2>
 <p>Ransomware attacks are one of the most common cyber-attacks among organizations; due to an increase in <strong>Ransomware-as-a-service (RaaS)</strong> on the black market. RaaS provides readily available ransomware to cyber criminals and is an effective way for attackers to deploy a variety of ransomware in a short period of time.</p>
 <p>Usually, <strong>RaaS</strong> model developers sell or rent their sophisticated ransomware framework on the black market. After purchasing the license from the ransomware developer, attackers spread the ransomware to other users, infect them, encrypt files, and demand a huge ransom payment in Bitcoin.  Also, there are discounts available on the black market for ransomware frameworks in which the ransom money paid is shared between developers and the buyer for every successful extortion of ransom from the victims. These frameworks reduce the time and effort of creating a new ransomware from scratch using latest and advanced programming languages.</p>
 <p><strong>REvil</strong> is one of the most famous <strong>ransomware-as-a-service (RaaS)</strong> providers. The group released the <a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/mcafee-atr-analyzes-sodinokibi-aka-revil-ransomware-as-a-service-the-all-stars/" target="_blank" rel="noopener">Sodinokibi ransomware</a> in 2019, and McAfee has since observed REvil using a DLL side loading technique to execute ransomware code. The actual ransomware is a dropper that contains two embedded PE files in the resource section.  After successful execution, it drops two additional files named MsMpEng.exe and MpSvc.dll in the temp folder. The file MsMpEng.exe is a Microsoft digitally signed file having a timestamp of March 2014 (Figure 1).</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124814" src="https://www.mcafee.com/wp-content/uploads/2021/07/1.gif" alt="" width="528" height="643"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124814 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-1: Image of Microsoft Digitally signed File</em></p>
 <h2><em><u>DLL SIDE LOADING</u></em></h2>
 <p>The malware uses DLL side loading to execute the ransomware code. This technique allows the attacker to execute malicious DLLs that spoof legitimate ones. This technique has been used in many APTs to avoid detection. In this attack, MsMpEng.exe loads the functions of MpSvc.dll during the time of execution. However, the attacker has replaced the clean MpSvc.dll with the ransomware binary of the same name. The malicious DLL file has an export function named <strong>ServiceCrtMain</strong>, which is further called and executed by the Microsoft Defender file. This is a clever technique used by the attacker to execute malicious file using the Microsoft digitally signed binary.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124811" src="https://www.mcafee.com/wp-content/uploads/2021/07/2.gif" alt="" width="906" height="60"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124811 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-2: Calling E</em>xport function</p>
 <h2><em><u>PAYLOAD ANALYSIS</u></em></h2>
 <p>The ransomware uses the RC4 algorithm to decrypt the config file which has all the information that supports the encryption process.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124808" src="https://www.mcafee.com/wp-content/uploads/2021/07/3-2.png" alt="" width="620" height="300"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124808 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-3: REvil Config File</em></p>
 <p>Then it performs a UI language check using <strong>GetSystemDefaultUILanguage/GetUserDefaultUILanguage</strong> functions and compares it with a hardcoded list which contains the language ID of several countries as shown in below image.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124802" src="https://www.mcafee.com/wp-content/uploads/2021/07/4.gif" alt="" width="923" height="584"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124802 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-4: Language Check</em></p>
 <p>Countries excluded from this ransomware attack are mentioned below:</p>
 <table width="483">
@@ -129,16 +129,16 @@
 </table>
 <p> </p>
 <p>Additionally, the ransomware checks the users <strong>keyboardlayout</strong> and it skips the ransomware infection in the machine’s which are present in the country list above.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124799" src="https://www.mcafee.com/wp-content/uploads/2021/07/5-2.png" alt="" width="740" height="350"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124799 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-5: Keyboardlayout check</em></p>
 <p>Ransomware creates a Global mutex in the infected machine to mark its presence.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124796" src="https://www.mcafee.com/wp-content/uploads/2021/07/6.gif" alt="" width="865" height="100"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124796 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-6: Global Mutex</em></p>
 <p>After creating the mutex, the ransomware deletes the files in the recycle bin using the <strong>SHEmptyRecycleBinW </strong>function to make sure that no files are restored post encryption.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124793" src="https://www.mcafee.com/wp-content/uploads/2021/07/7.gif" alt="" width="717" height="105"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124793 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-7: Empty Recycle Bin</em></p>
 <p>Then it enumerates all the active services with the help of the <strong>EnumServicesStatusExW </strong>function and deletes services if the service name matches the list present in the config file. The image below shows the list of services checked by the ransomware.</p>
-<p><img decoding="async" loading="lazy" class="size-large wp-image-124790 aligncenter" src="https://www.mcafee.com/wp-content/uploads/2021/07/Screen-Shot-2021-07-16-at-9.36.37-AM-1024x87.png" alt="" width="1024" height="87"></p>
+<p><img decoding="async" loading="lazy" class="size-large wp-image-124790 aligncenter localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-8: Service List check</em></p>
 <p>It calls the <strong>CreateToolhelp32Snapshot</strong>, <strong>Process32FirstW </strong>and <strong>Process32NextW </strong>functions to enumerate running processes and terminates those matching the list present in the config file.  The following processes will be terminated.</p>
 <ul>
@@ -182,10 +182,10 @@
 </ul>
 <p> </p>
 <p>Then, it encrypts files using the Salsa20 algorithm and uses multithreading for fast encryption of the files. Later, background wallpaper will be set with a ransom message.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-large wp-image-124787" src="https://www.mcafee.com/wp-content/uploads/2021/07/9-1024x543.gif" alt="" width="1024" height="543"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-large wp-image-124787 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-9: Desktop Wallpaper</em></p>
 <p>Finally, the ransomware displays ransom notes in the victim’s machine. Below is an image of readme.txt which is dropped in the infected machine.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124784" src="https://www.mcafee.com/wp-content/uploads/2021/07/10-1.png" alt="" width="794" height="440"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124784 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-10: Ransom Note</em></p>
 <h2>IOCs and Coverage</h2>
 <table>
@@ -212,7 +212,7 @@
 </table>
 <p> </p>
 <p>Expert rules allow McAfee customers to extend their coverage. This rule covers this REvil ransomware behaviour.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-large wp-image-124781" src="https://www.mcafee.com/wp-content/uploads/2021/07/Screen-Shot-2021-07-16-at-9.34.05-AM-1024x891.png" alt="" width="1024" height="891"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-large wp-image-124781 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <h2>MITRE</h2>
 <table>
 <tbody>

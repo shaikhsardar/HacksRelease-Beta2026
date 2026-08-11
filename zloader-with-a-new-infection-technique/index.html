@@ -27,13 +27,13 @@
   <main id="article">
     <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>Zloader With a New Infection Technique</h1><p class="article-deck">This blog was written by Kiran Raj &amp; Kishan N. Introduction In the last few</p><div class="article-byline"><strong>HacksRelease</strong><span>Jul 08, 2021</span><span id="readTime"></span></div></header>
     
-    <article class="article-content shell"><div><img decoding="async" width="300" height="157" src="https://www.mcafee.com/wp-content/uploads/2021/07/RT_Threat_Analsysis-300x157.jpg" class="attachment-medium size-medium wp-post-image" alt="" loading="lazy"></div>
+    <article class="article-content shell"><div><img decoding="async" src="../assets/article-images/hacksrelease-article-fallback.svg" class="attachment-medium size-medium wp-post-image localized-article-image" alt="" loading="lazy"></div>
 <p><em>This blog was written by Kiran Raj &amp; Kishan N.</em></p>
 <h2>Introduction</h2>
 <p>In the last few years, Microsoft Office macro malware using social engineering as a means for malware infection has been a dominant part of the threat landscape. Malware authors continue to evolve their techniques to evade detection. These techniques involve utilizing macro obfuscation, DDE, living off the land tools (LOLBAS), and even utilizing legacy supported XLS formats.</p>
 <p>McAfee Labs has discovered a new technique that downloads and executes malicious DLLs (Zloader) without any malicious code present in the initial spammed attachment macro. The objective of this blog is to cover the technical aspect of the newly observed technique.</p>
 <p>Infection map</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124600" src="https://www.mcafee.com/wp-content/uploads/2021/07/1.png" alt="" width="996" height="582"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124600 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <h2>Threat Summary</h2>
 <ul>
 <li>The initial attack vector is a phishing email with a Microsoft Word document attachment.</li>
@@ -48,20 +48,20 @@
 <p>The malware arrives through a phishing email containing a Microsoft Word document as an attachment. When the document is opened and macros are enabled, the Word document, in turn, downloads and opens another password-protected Microsoft Excel document.</p>
 <p>After downloading the XLS file, the Word VBA reads the cell contents from XLS and creates a new macro for the same XLS file and writes the cell contents to XLS VBA macros as functions.</p>
 <p>Once the macros are written and ready, the Word document sets the policy in the registry to Disable Excel Macro Warning and invokes the malicious macro function from the Excel file. The Excel file now downloads the Zloader payload. The Zloader payload is then executed using rundll32.exe.</p>
-<p><em> <img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124603" src="https://www.mcafee.com/wp-content/uploads/2021/07/2.png" alt="" width="1004" height="400"></em></p>
+<p><em> <img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124603 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></em></p>
 <p><em>Figure-1: flowchart of the Infection chain </em></p>
 <h2>Word Analysis</h2>
 <p>Here is how the face of the document looks when we open the document (figure 2). Normally, the macros are disabled to run by default by Microsoft Office. The malware authors are aware of this and hence present a lure image to trick the victims guiding them into enabling the macros.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124606" src="https://www.mcafee.com/wp-content/uploads/2021/07/3.png" alt="" width="866" height="608"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124606 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-2: Image of Word Document Face</em></p>
 <p>The userform combo-box components present in the Word document stores all the content required to connect to the remote Excel document including the Excel object, URL, and the password required to open the Excel document. The URL is stored in the Combobox in the form of broken strings which will be later concatenated to form a complete clear string.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-large wp-image-124609" src="https://www.mcafee.com/wp-content/uploads/2021/07/Screen-Shot-2021-07-08-at-2.23.45-PM-1024x491.png" alt="" width="1024" height="491"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-large wp-image-124609 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-3: URL components (right side) and the password to open downloaded Excel document (“i5x0wbqe81s”) present in user-form components.</em></p>
 <h2>VBA Macro Analysis of Word Document</h2>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124612" src="https://www.mcafee.com/wp-content/uploads/2021/07/5.png" alt="" width="636" height="500"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124612 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-4: Image of the VBA editor</em></p>
 <p>In the above image of macros (figure 4), the code is attempting to download and open the Excel file stored in the malicious domain. Firstly, it creates an Excel application object by using CreateObject() function and reading the string from Combobox-1 (ref figure-2) of Userform-1 which has the string “excel. Application” stored in it. After creating the object, it uses the same object to open the Excel file directly from the malicious URL along with the password without saving the file on the disk by using Workbooks.Open() function.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124615" src="https://www.mcafee.com/wp-content/uploads/2021/07/6.png" alt="" width="492" height="636"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124615 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-5: Word Macro code that reads strings present in random cells in Excel sheet.</em></p>
 <p> </p>
 <p>The above snippet (figure 5) shows part of the macro code that is reading the strings from the Excel cells.</p>
@@ -70,16 +70,16 @@
 <p>The code is storing the string present in sheet number 3 and the cell location (44,42) into the variable “ixbq”. The Excel.Application object that is assigned to variable “ifk” is used to access sheets and cells from the Excel file that is opened from the malicious domain.</p>
 <p>In the below snippet (figure 6), we can observe the strings stored in the variables after being read from the cells. We can observe that it has string related to the registry entry “<em>HKEY_CURRENT_USERSoftwareMicrosoftOffice12.0ExcelSecurityAccessVBOM” </em>that is used to disable trust access for VBA into Excel and the string “Auto_Open3” that is going to be the entry point of the Excel macro execution.</p>
 <p>We can also see the strings “ThisWorkbook”, “REG_DWORD”, “Version”, “ActiveVBProject” and few random functions as well like “Function c4r40() c4r40=1 End Function”. These macro codes cannot be detected using static detection since the content is formed dynamically on run time.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124618" src="https://www.mcafee.com/wp-content/uploads/2021/07/7.png" alt="" width="1010" height="452"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124618 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-6: Value of variables after reading Excel cells.</em></p>
 <p>After extracting the contents from the Excel cells, the parent Word file creates a new VBA module in the downloaded Excel file by writing the retrieved contents. Basically, the parent Word document is retrieving the cell contents and writing them to XLS macros.</p>
 <p>Once the macro is formed and ready, it modifies the below RegKey to disable trust access for VBA on the victim machine to execute the function seamlessly without any Microsoft Office Warnings.</p>
 <p><em>HKEY_CURRENT_USERSoftwareMicrosoftOffice12.0ExcelSecurityAccessVBOM</em></p>
 <p>After writing macro contents to Excel file and disabling the trust access, function ’Auto_Open3()’ from newly written excel VBA will be called which downloads zloader dll from the ‘<strong>hxxp://heavenlygem.com/22.php?5PH8Z’ </strong>with extension <strong>.cpl</strong></p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124621" src="https://www.mcafee.com/wp-content/uploads/2021/07/8.png" alt="" width="702" height="294"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124621 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-7: Image of ’Auto_Open3()’ function</em></p>
 <p>The downloaded dll is saved in <strong>%temp%</strong> folder and executed by invoking rundll32.exe.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124624" src="https://www.mcafee.com/wp-content/uploads/2021/07/9.png" alt="" width="880" height="110"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124624 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-8: Image of zloader dll invoked by rundll32.exe</em></p>
 <h2>Command-line parameter:</h2>
 <p>Rundll32.exe shell32.dll,Control_RunDLL “&lt;path downloaded dll&gt;”</p>
@@ -87,13 +87,13 @@
 <h2>Excel Document Analysis:</h2>
 <p>The below image (figure 9) is the face of the password-protected Excel file that is hosted on the server. We can observe random cells storing chunks of strings like “RegDelete”, “ThisWorkbook”, “DeleteLines”, etc.</p>
 <p>These strings present in worksheet cells are formed as VBA macro in the later stage.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124627" src="https://www.mcafee.com/wp-content/uploads/2021/07/10.png" alt="" width="1000" height="620"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-124627 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Figure-9: Image of Remote Excel file.</em></p>
 <h2>Coverage and prevention guidance:</h2>
 <p>McAfee’s Endpoint products detect this variant of malware and files dropped during the infection process.</p>
 <p>The main malicious document with SHA256 (210f12d1282e90aadb532e7e891cbe4f089ef4f3ec0568dc459fb5d546c95eaf) is detected with V3 package version – 4328.0 as “<strong>W97M/Downloader</strong>.<strong>djx</strong>”.  The final Zloader payload with SHA-256 (c55a25514c0d860980e5f13b138ae846b36a783a0fdb52041e3a8c6a22c6f5e2)which is a DLL is detected by signature <strong>“</strong><a href="https://www.virustotal.com/gui/search/mcafee%253AZloader-FCVP!BB1272E0E328"><strong>Zloader-FCVP</strong></a><strong>” </strong>with V3 package version – 4327.0</p>
 <p>Additionally, with the help of McAfee’s Expert rule feature, customers can strengthen the security by adding custom Expert rules based on the behavior patterns of the malware. The below EP rule is specific to this infection pattern.</p>
-<p><img decoding="async" loading="lazy" class="aligncenter wp-image-124630 size-large" src="https://www.mcafee.com/wp-content/uploads/2021/07/Screen-Shot-2021-07-08-at-2.26.09-PM-1024x545.png" alt="" width="1024" height="545"></p>
+<p><img decoding="async" loading="lazy" class="aligncenter wp-image-124630 size-large localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>McAfee advises all users to avoid opening any email attachments or clicking any links present in the mail without verifying the identity of the sender. Always disable the macro execution for Office files. We advise everyone to read our blog on this new variant of Zloader and its infection cycle to understand more about the threat.</p>
 <p>Different techniques &amp; tactics are used by the malware to propagate and we mapped these with the MITRE ATT&amp;CK platform.</p>
 <ul>

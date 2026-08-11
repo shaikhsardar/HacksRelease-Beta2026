@@ -27,7 +27,7 @@
   <main id="article">
     <header class="article-masthead shell"><div class="article-taxonomy"><a href="../?category=cyber-security">Cyber Security</a></div><h1>McAfee Defenders Blog: Reality Check for your Defenses</h1><p class="article-deck">Welcome to reality Ever since I started working in IT Security more than 10 years</p><div class="article-byline"><strong>HacksRelease</strong><span>Mar 31, 2021</span><span id="readTime"></span></div></header>
     
-    <article class="article-content shell"><div><img loading="lazy" decoding="async" width="300" height="228" src="https://www.mcafee.com/wp-content/uploads/2020/08/Glass-focused-on-virus-in-digital-code-illustration-659x500-1-300x228.jpg" class="attachment-medium size-medium wp-post-image" alt="ウイルススキャン Uirususukyan"></div>
+    <article class="article-content shell"><div><img loading="lazy" decoding="async" src="../assets/article-images/fbce34790fdba97ef99e.jpg" class="attachment-medium size-medium wp-post-image localized-article-image" alt="ウイルススキャン Uirususukyan"></div>
 <h2>Welcome to reality</h2>
 <p>Ever since I started working in IT Security more than 10 years ago, I wondered, what helps defend against malware the best?</p>
 <p>This simple question does not stand on its own, as there are several follow-up questions to that:</p>
@@ -41,13 +41,13 @@
 <p>This blog will guide you through my research and thought process around these questions and how you can enable yourself to answer these for your own organization!</p>
 <h2>A quick glance into the past</h2>
 <p>As mentioned above, the central question “what helps best?” has followed me throughout the years, but my methods to be able to answer this question have evolved. The first interaction I had with IT Security was more than 10 years ago, where I had to manually deploy new Anti-Virus software from a USB-key to around 100 devices. The settings were configured by a colleague in our IT-Team, and my job was to help remove infections when they came up, usually by going through the various folders or registry keys and cleaning up the remains. The most common malware was Adware, and the good-ol obnoxious hotbars which were added to the browser. I remember one colleague calling into IT saying “my internet has become so small, I can barely even read 5 lines of text” which we later translated into “I had 6 hotbars installed on my Internet Explorer so there was nearly no space left for the content to be displayed”.</p>
-<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-119413" src="https://www.mcafee.com/wp-content/uploads/2021/03/1.jpg" alt="" width="511" height="388"></p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-119413 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Exemplary picture of the “internet” getting smaller.</em></p>
 <p>Jump ahead a couple of years, I started working with McAfee ePolicy Orchestrator to manage and deploy Anti-Malware from a central place automatically, and not just for our own IT, but I was was allowed to implement McAfee ePO into our customers’ environments. This greatly expanded my view into what happens in the world of malware and I started using the central reporting tool to figure out where all these threats were coming from:</p>
 <p> </p>
-<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-119416" src="https://www.mcafee.com/wp-content/uploads/2021/03/2-1.png" alt="" width="870" height="642"></p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-119416 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>Also, I was able to understand how the different McAfee tools helped me in detecting and blocking these threats:</p>
-<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-119419" src="https://www.mcafee.com/wp-content/uploads/2021/03/3-1.png" alt="" width="838" height="912"></p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-119419 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>But this only showed the viewpoint of one customer and I had to manually overlay them to figure out what defense mechanism worked best. Additionally, I couldn’t see what was missed by the defense mechanisms, either due to configuration, missing signatures, or disabled modules. So, these reports gave me a good viewpoint into the customers I managed, but not the complete picture. I needed a different perspective, perhaps from other customers, other tools, or even other geo-locations.</p>
 <p>Let us jump further ahead in my personal IT security timeline to about June 2020:</p>
 <h2>How a new McAfee solution changed my perception, all while becoming a constant pun</h2>
@@ -57,10 +57,10 @@
 <li>I can never use the word “insights” anymore as everyone would think I use it as a pun</li>
 <li>MVISION Insights presented me with verified data of current campaigns running around in the wild</li>
 <li>MVISION Insights also aligns the description of threats to the MITRE ATT&amp;CK® Framework, making them comparable</li>
-<li>From the ATT&amp;CK<img decoding="async" src="https://s.w.org/images/core/emoji/12.0.0-1/72x72/2122.png" alt="™" class="wp-smiley"> Framework I could also link from the threat to defensive capabilities</li>
+<li>From the ATT&amp;CK<img decoding="async" src="../assets/article-images/6a70688a0cdf576d72d9.png" alt="™" class="wp-smiley article-emoji"> Framework I could also link from the threat to defensive capabilities</li>
 </ol>
 <p>With this data available it was possible to create a heatmap not just by geo-location or a very high number of new threats every day, hour or even minute, but on how specific types of campaigns are operating out in the wild. To start assessing the data, I took 60 ransomware campaigns dating between January and June 2020 and pulled out all the MITRE ATT&amp;CK© techniques that have been used and displayed them on a heatmap:</p>
-<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-119422" src="https://www.mcafee.com/wp-content/uploads/2021/03/4-1.png" alt="" width="704" height="372"></p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-119422 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p><em>Amber/Orange: Being used the most, green: only used in 1 or 2 campaigns</em></p>
 <p><em>Reality Check 1: Does this mapping look accurate?</em></p>
 <p>For me it does, and here is why:</p>
@@ -222,7 +222,7 @@
 <li>Create graph for the ransomware detection &amp; protection score for our most common endpoint bundles and design the best fitting security architecture</li>
 </ol>
 <p>So, without further ado and with a short drumroll I want to present to you the McAfee security architecture that best defends against current malware campaigns:</p>
-<p><img loading="lazy" decoding="async" class="aligncenter wp-image-119425 size-full" src="https://www.mcafee.com/wp-content/uploads/2021/03/5.png" alt="" width="504" height="284"></p>
+<p><img loading="lazy" decoding="async" class="aligncenter wp-image-119425 size-full localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>For reference, here is a quick breakdown of the components that make up the architecture above:</p>
 <p><strong>M</strong><strong>VISION ePO</strong> is the SaaS-based version of our famous security management solution, which makes it possible to manage a heterogenous set of systems, policies, and events from a central place. Even though I have mentioned the SaaS-based version here, the same is true for our ePO on-premises software as well.</p>
 <p><strong>M</strong><strong>VISION Insights</strong> is a key data source that helps organizations understand what campaigns and threats are trending. This is based on research from our Advanced Threat Research (ATR) team who use our telemetry data inside our Global Threat Intelligence (GTI) big-data platform to enhance the details that are provided.</p>
@@ -231,7 +231,7 @@
 <p><strong>McAfee Advanced Threat Defense (ATD)</strong> extends the capabilities of both EPP and EDR, as it can run suspicious files in a separated environment and shares the information gathered with the other components of the McAfee architecture and even 3<sup>rd</sup>-party tools. It also goes the other way around as ATD allows other security controls to forward files for analysis in our sandbox, but this might be a topic for another blog post.</p>
 <p>All the items listed above can be acquired by licensing our MVISION Premium suite in combination with McAfee ATD.</p>
 <p>Based on the components and the mapping to the capabilities, I was also able to create a graph based on our most common device security bundles and their respective malware defense score:</p>
-<p><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-119428" src="https://www.mcafee.com/wp-content/uploads/2021/03/Screen-Shot-2021-03-31-at-9.12.45-AM-1024x461.png" alt="" width="1024" height="461"></p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-119428 localized-article-image" src="../assets/article-images/hacksrelease-article-fallback.svg" alt=""></p>
 <p>In the graph above you can see four of our most sold bundles, ranging from the basic MVISION Standard, up to MVISION Premium in combination with McAfee Advanced Threat Defense (ATD). The line shows the ransomware detection &amp; protection score, steadily rising as you go from left to right. Interestingly, the cost per point, i.e. how much dollar you need to spend to get one point, is much lower when buying the largest option in comparison to the smaller ones. As the absolute cost varies on too many variables, I have omitted an example here. Contact your local sales representative to gather an estimated calculation for your environment.</p>
 <p>So, have I come to this conclusion by accident? Let us find out in the last installment of the reality check:</p>
 <p><em>Reality Check 3:  Is this security architecture well suited for today’s threats?</em></p>
